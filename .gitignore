@@ -1,0 +1,8 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor and tool settings
+.vscode/
+.idea/
+.claude/settings.local.json
