@@ -4,7 +4,7 @@ My personal portfolio website. **Live at [manojkhatiwada.github.io](https://mano
 
 ## What's on the site
 
-- **Home**: intro, plus a status dashboard
+- **Home**: intro and key results
 - **About**, **Education**, **Experience**
 - **Projects**: featured work
 - **Skills**, **Awards & Honors**, **Testimonials**
@@ -15,7 +15,7 @@ My personal portfolio website. **Live at [manojkhatiwada.github.io](https://mano
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, plus Bootstrap, Three.js, AOS, Swiper, Typed.js, GLightbox and Isotope.
+Plain HTML, CSS and JavaScript, with Three.js for the 3D portrait and globe, GSAP ScrollTrigger for motion, and the Geist typeface.
 No build step is needed.
 
 ## Run locally

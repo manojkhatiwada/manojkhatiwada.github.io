@@ -89,7 +89,7 @@
   function showGameOver(){
     const overlay = document.createElement('div');
     overlay.className = 'game-over-overlay show';
-    overlay.innerHTML = `<div class="title">Game Over</div><div class="sub">Score: ${score} — High: ${high}</div><div style="margin-top:12px"><button id='replayNow' style='padding:8px 12px;margin-top:12px'>Play Again</button></div>`;
+    overlay.innerHTML = `<div class="title">Game Over</div><div class="sub">Score: ${score} — High: ${high}</div><div style="margin-top:12px"><button id='replayNow' class='button'>Play Again</button></div>`;
     document.body.appendChild(overlay);
     document.getElementById('replayNow').addEventListener('click', ()=>{ overlay.remove(); resetGame(); startGame(); });
   }
@@ -118,26 +118,26 @@
 
   function draw(){
     // clear
-    ctx.fillStyle = '#071024'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#151b2b'; ctx.fillRect(0,0,canvas.width,canvas.height);
 
     // grid subtle
-    ctx.strokeStyle = 'rgba(255,255,255,0.02)'; ctx.lineWidth=1;
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth=1;
     for(let x=0;x<=cols;x++){ ctx.beginPath(); ctx.moveTo(x*cellSize,0); ctx.lineTo(x*cellSize,canvas.height); ctx.stroke(); }
     for(let y=0;y<=rows;y++){ ctx.beginPath(); ctx.moveTo(0,y*cellSize); ctx.lineTo(canvas.width,y*cellSize); ctx.stroke(); }
 
     // draw food
     if(food){
-      if(food.type==='normal') ctx.fillStyle='#10b981';
-      else if(food.type==='bonus') ctx.fillStyle='#ef4444';
-      else if(food.type==='speed') ctx.fillStyle='#f59e0b';
-      else if(food.type==='poison') ctx.fillStyle='#6b7280';
+      if(food.type==='normal') ctx.fillStyle='#ffffff';
+      else if(food.type==='bonus') ctx.fillStyle='#ffd23f';
+      else if(food.type==='speed') ctx.fillStyle='#5fe0c0';
+      else if(food.type==='poison') ctx.fillStyle='#c06bd6';
       ctx.fillRect(food.x*cellSize+2, food.y*cellSize+2, cellSize-4, cellSize-4);
     }
 
     // draw snake
     for(let i=0;i<snake.length;i++){
       const s = snake[i];
-      ctx.fillStyle = i===0 ? '#60a5fa' : '#1e40af';
+      ctx.fillStyle = i===0 ? '#b9d0ff' : '#4c85ff';
       ctx.fillRect(s.x*cellSize+1, s.y*cellSize+1, cellSize-2, cellSize-2);
     }
   }
@@ -147,6 +147,7 @@
   // input
   window.addEventListener('keydown', (e)=>{
     const key = e.key;
+    if(running && key.startsWith('Arrow')) e.preventDefault(); // don't scroll the page mid-game
     if(key==='ArrowUp' || key==='w' || key==='W') nextDir = {x:0,y:-1};
     else if(key==='ArrowDown' || key==='s' || key==='S') nextDir = {x:0,y:1};
     else if(key==='ArrowLeft' || key==='a' || key==='A') nextDir = {x:-1,y:0};

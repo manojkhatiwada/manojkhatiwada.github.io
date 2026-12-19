@@ -1,0 +1,79 @@
+/* Shared design tokens and components: graphite, ice and one electric blue. */
+:root {
+  color-scheme: dark;
+  --bg: #0c0e12;
+  --panel: #151920;
+  --ink: #eaf1f8;
+  --soft: #a3afbd;
+  --line: #2a313c;
+  --accent: #2962ff;
+  --link: #8db4ff;
+  --gutter: max(5vw, 18px);
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--display); overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; letter-spacing: -0.04em; }
+h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+p { max-width: 66ch; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; z-index: 20; background: var(--ink); color: var(--bg); padding: 12px 18px; }
+.skip:focus { left: 12px; top: 12px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 22px;
+  border: 1px solid transparent; border-radius: 4px;
+  background: var(--accent); color: #fff;
+  font: 500 16px/1.2 var(--display); text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.button:hover { background: #1c4fdb; }
+.button.quiet { background: rgb(12 14 18 / 0.6); border-color: #657284; color: var(--ink); }
+.button.quiet:hover { background: var(--panel); border-color: var(--ink); }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 8px 28px;
+  min-height: 68px; padding: 8px var(--gutter);
+  background: var(--bg);
+}
+.top a, .top button { color: inherit; }
+.brand { margin-right: auto; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { padding: 10px 0; font-size: 16px; text-decoration: none; }
+.top nav a:hover { color: var(--link); }
+#menu {
+  display: none; min-width: 44px; min-height: 44px; padding: 0 8px;
+  border: 0; border-radius: 4px; background: transparent; font: 500 16px var(--display); cursor: pointer;
+}
+
+/* Game pages */
+.page { max-width: 1080px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--gutter) 80px; }
+.page h1 { font-size: clamp(40px, 7vw, 80px); font-weight: 600; letter-spacing: -0.05em; }
+.page .lead { margin-top: 12px; color: var(--soft); font-size: 19px; }
+
+@media (max-width: 760px) {
+  .js #menu { display: block; }
+  .js .top nav {
+    display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0;
+    padding: 4px var(--gutter) 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .js .top nav.open { display: flex; }
+  .top nav a { padding: 12px 0; font-size: 20px; }
+  html:not(.js) .top { flex-wrap: wrap; }
+  html:not(.js) .top nav { flex-wrap: wrap; gap: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation-duration: 0.01ms !important; }
+}

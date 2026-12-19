@@ -1,2055 +1,396 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Manoj Khatiwada - Portfolio</title>
-    <meta content="Manoj Khatiwada's Portfolio - Full-Stack Developer & Business Analyst" name="description" />
-    <meta content="Manoj Khatiwada, Full-Stack Developer, Business Analyst, Web Developer" name="keywords" />
-
-    <link href="assets/img/favicon.png" rel="icon" />
-    <link href="assets/img/favicon.png" rel="apple-touch-icon" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
-
-    <style>
-      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-      :root {
-        --bg: #06060a;
-        --bg-elevated: #0d0d14;
-        --bg-card: rgba(255,255,255,0.03);
-        --bg-card-hover: rgba(255,255,255,0.07);
-        --accent: #6c63ff;
-        --accent2: #00d4aa;
-        --accent3: #ff6b9d;
-        --accent4: #f59e0b;
-        --text: #eaeaea;
-        --text-dim: #8b8b9e;
-        --border: rgba(255,255,255,0.06);
-        --font: 'Inter', system-ui, -apple-system, sans-serif;
-        --font-display: 'Space Grotesk', 'Inter', sans-serif;
-      }
-
-      html { scroll-behavior: smooth; }
-
-      body {
-        font-family: var(--font);
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-        overflow-x: hidden;
-        cursor: none;
-      }
-
-      h1,h2,h3,h4,h5,h6 {
-        font-family: var(--font-display);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-      }
-
-      a { text-decoration: none; color: inherit; cursor: none; }
-      button { cursor: none; }
-
-      /* ===== CUSTOM CURSOR ===== */
-      .cursor-dot {
-        width: 8px; height: 8px;
-        background: var(--accent);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 99999;
-        transition: transform 0.1s ease;
-        mix-blend-mode: difference;
-      }
-      .cursor-ring {
-        width: 40px; height: 40px;
-        border: 2px solid rgba(108,99,255,0.5);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 99998;
-        transition: width 0.3s, height 0.3s, border-color 0.3s;
-      }
-      .cursor-ring.hovering {
-        width: 60px; height: 60px;
-        border-color: var(--accent2);
-      }
-
-      /* ===== THREE.JS ===== */
-      #scene-container {
-        position: fixed; top: 0; left: 0;
-        width: 100%; height: 100%;
-        z-index: 0; pointer-events: none;
-      }
-
-      /* ===== GRADIENT MESH BACKGROUND ===== */
-      .gradient-mesh {
-        position: fixed; top: 0; left: 0;
-        width: 100%; height: 100%;
-        z-index: 0; pointer-events: none;
-        opacity: 0.4;
-        background:
-          radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.15) 0%, transparent 50%),
-          radial-gradient(ellipse at 80% 20%, rgba(0,212,170,0.1) 0%, transparent 50%),
-          radial-gradient(ellipse at 60% 80%, rgba(255,107,157,0.08) 0%, transparent 50%);
-        animation: meshShift 20s ease-in-out infinite alternate;
-      }
-      @keyframes meshShift {
-        0% { background-position: 0% 0%, 100% 0%, 50% 100%; }
-        100% { background-position: 100% 100%, 0% 100%, 50% 0%; }
-      }
-
-      /* ===== SCROLL PROGRESS ===== */
-      #scroll-progress {
-        position: fixed; top: 0; left: 0;
-        width: 0%; height: 3px;
-        background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-        z-index: 9999;
-      }
-
-      /* ===== NAVIGATION ===== */
-      nav {
-        position: fixed; top: 20px; left: 50%;
-        transform: translateX(-50%);
-        z-index: 1000;
-        background: rgba(13,13,20,0.6);
-        backdrop-filter: blur(20px) saturate(180%);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 0 0.5rem;
-        transition: all 0.4s ease;
-      }
-      nav.scrolled {
-        background: rgba(13,13,20,0.9);
-        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-      }
-      .nav-container {
-        display: flex; align-items: center;
-        gap: 0.5rem; height: 56px;
-        padding: 0 1rem;
-      }
-      .nav-logo {
-        font-size: 1.4rem; font-weight: 800;
-        font-family: var(--font-display);
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-right: 1rem;
-      }
-      .nav-menu {
-        display: flex; gap: 0.15rem;
-        list-style: none; align-items: center;
-      }
-      .nav-menu a {
-        color: var(--text-dim); font-weight: 500;
-        font-size: 0.85rem; padding: 0.4rem 0.8rem;
-        border-radius: 10px; transition: all 0.3s;
-      }
-      .nav-menu a:hover, .nav-menu a.active {
-        color: #fff;
-        background: rgba(108,99,255,0.15);
-      }
-      .nav-toggle {
-        display: none; flex-direction: column;
-        gap: 4px; cursor: none; background: none; border: none;
-      }
-      .nav-toggle span {
-        width: 20px; height: 2px;
-        background: var(--text); border-radius: 2px; transition: 0.3s;
-      }
-
-      /* ===== HERO ===== */
-      .hero {
-        position: relative; min-height: 100vh;
-        display: grid; grid-template-columns: 1fr 1fr;
-        align-items: center; z-index: 1;
-        padding: 100px 0;
-        max-width: 1200px; margin: 0 auto;
-        gap: 4rem;
-      }
-      .hero-left { padding: 0 2rem; }
-      .hero-right {
-        position: relative; display: flex;
-        align-items: center; justify-content: center;
-        height: 500px;
-      }
-
-      .hero-badge {
-        display: inline-flex; align-items: center; gap: 0.5rem;
-        padding: 0.4rem 1rem; border-radius: 50px;
-        background: rgba(108,99,255,0.1);
-        border: 1px solid rgba(108,99,255,0.2);
-        color: var(--accent); font-size: 0.8rem; font-weight: 600;
-        margin-bottom: 1.5rem;
-        animation: fadeInDown 0.8s ease-out;
-      }
-      .hero-badge .dot {
-        width: 8px; height: 8px; border-radius: 50%;
-        background: var(--accent2);
-        animation: pulse 2s infinite;
-      }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.5; transform: scale(0.8); }
-      }
-
-      .hero-title {
-        font-size: clamp(3rem, 6vw, 4.5rem);
-        line-height: 1.05; margin-bottom: 1.5rem;
-        color: #fff; position: relative;
-      }
-      .hero-title .gradient-text {
-        background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text; background-size: 200% auto;
-        animation: shimmer 4s linear infinite;
-      }
-      @keyframes shimmer {
-        0% { background-position: 0% center; }
-        100% { background-position: 200% center; }
-      }
-
-      /* Glitch effect */
-      .glitch {
-        position: relative; display: inline-block;
-      }
-      .glitch::before, .glitch::after {
-        content: attr(data-text);
-        position: absolute; top: 0; left: 0;
-        width: 100%; height: 100%;
-        opacity: 0;
-      }
-      .glitch:hover::before {
-        animation: glitch1 0.3s infinite;
-        color: var(--accent); opacity: 0.8;
-        clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
-      }
-      .glitch:hover::after {
-        animation: glitch2 0.3s infinite;
-        color: var(--accent3); opacity: 0.8;
-        clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
-      }
-      @keyframes glitch1 {
-        0% { transform: translate(0); }
-        20% { transform: translate(-3px, 3px); }
-        40% { transform: translate(3px, -3px); }
-        60% { transform: translate(-2px, 1px); }
-        80% { transform: translate(2px, -2px); }
-        100% { transform: translate(0); }
-      }
-      @keyframes glitch2 {
-        0% { transform: translate(0); }
-        20% { transform: translate(3px, -2px); }
-        40% { transform: translate(-3px, 2px); }
-        60% { transform: translate(1px, -3px); }
-        80% { transform: translate(-2px, 3px); }
-        100% { transform: translate(0); }
-      }
-
-      .hero-subtitle {
-        font-size: 1.1rem; color: var(--text-dim);
-        margin-bottom: 2rem; line-height: 1.8;
-      }
-
-      .social-links {
-        display: flex; gap: 0.75rem; margin-bottom: 2rem;
-      }
-      .social-links a {
-        width: 44px; height: 44px; border-radius: 12px;
-        background: var(--bg-card); border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: center;
-        color: var(--text-dim); font-size: 1.2rem;
-        transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-      }
-      .social-links a:hover {
-        color: #fff; background: var(--accent);
-        border-color: var(--accent);
-        transform: translateY(-4px) scale(1.1);
-        box-shadow: 0 8px 25px rgba(108,99,255,0.4);
-      }
-
-      .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-      .btn {
-        padding: 0.8rem 1.8rem; border-radius: 12px;
-        font-weight: 600; font-size: 0.9rem;
-        border: none; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-        position: relative; overflow: hidden; display: inline-block;
-      }
-      .btn-primary {
-        background: linear-gradient(135deg, var(--accent), #8b5cf6);
-        color: white; box-shadow: 0 4px 20px rgba(108,99,255,0.4);
-      }
-      .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(108,99,255,0.6);
-      }
-      .btn-secondary {
-        background: transparent;
-        border: 1px solid var(--border); color: var(--text);
-      }
-      .btn-secondary:hover {
-        border-color: var(--accent2); color: var(--accent2);
-        transform: translateY(-3px);
-        box-shadow: 0 4px 20px rgba(0,212,170,0.2);
-      }
-
-      /* ===== STATS STRIP ===== */
-      .stats-strip {
-        position: relative; z-index: 1;
-        max-width: 1200px; margin: -40px auto 0;
-        padding: 0 2rem;
-      }
-      .stats-grid {
-        display: grid; grid-template-columns: repeat(4, 1fr);
-        gap: 1px; background: var(--border); border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      }
-      .stat-item {
-        background: var(--bg-elevated);
-        padding: 2rem; text-align: center;
-        transition: background 0.3s;
-      }
-      .stat-item:hover { background: rgba(108,99,255,0.05); }
-      .stat-number {
-        font-size: 2.5rem; font-weight: 800;
-        font-family: var(--font-display);
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .stat-label {
-        font-size: 0.85rem; color: var(--text-dim);
-        margin-top: 0.25rem; font-weight: 500;
-      }
-
-      /* ===== SECTIONS ===== */
-      section { position: relative; z-index: 1; padding: 120px 0; }
-      .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-
-      .section-header { margin-bottom: 4rem; }
-      .section-header .label {
-        display: inline-block; font-size: 0.8rem;
-        font-weight: 600; color: var(--accent);
-        text-transform: uppercase; letter-spacing: 0.15em;
-        margin-bottom: 0.75rem;
-      }
-      .section-header h2 {
-        font-size: clamp(2rem, 4vw, 3rem); color: #fff;
-        margin-bottom: 1rem;
-      }
-      .section-header p {
-        color: var(--text-dim); max-width: 550px;
-        font-size: 1rem; line-height: 1.7;
-      }
-
-      /* ===== REVEAL ===== */
-      .reveal {
-        opacity: 0; transform: translateY(40px);
-        transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1),
-                    transform 0.8s cubic-bezier(0.4,0,0.2,1);
-      }
-      .reveal.visible { opacity: 1; transform: translateY(0); }
-      .stagger { opacity: 0; transform: translateY(30px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-      }
-      .stagger.visible { opacity: 1; transform: translateY(0); }
-
-      /* ===== GLASS CARD ===== */
-      .glass {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        backdrop-filter: blur(12px);
-        transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-        position: relative; overflow: hidden;
-      }
-      .glass::before {
-        content: ""; position: absolute;
-        top: 0; left: 0; right: 0; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-      }
-      .glass:hover {
-        background: var(--bg-card-hover);
-        border-color: rgba(108,99,255,0.2);
-        transform: translateY(-4px);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-      }
-
-      /* ===== TILT ===== */
-      .tilt { transform-style: preserve-3d; perspective: 1000px; }
-
-      /* ===== ABOUT — BENTO GRID ===== */
-      .about-bento {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-template-rows: auto auto;
-        gap: 1.25rem;
-      }
-      .about-photo {
-        grid-row: 1 / 3; position: relative;
-      }
-      .about-photo img {
-        width: 100%; height: 100%;
-        object-fit: cover; border-radius: 16px;
-        border: 1px solid var(--border);
-      }
-      .about-photo::after {
-        content: ""; position: absolute; inset: -3px;
-        border-radius: 20px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        z-index: -1; opacity: 0.25; filter: blur(20px);
-      }
-      .about-bio { grid-column: 2 / 4; padding: 2rem; }
-      .about-bio h3 {
-        font-size: 1.4rem; margin-bottom: 1rem;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .about-bio p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.8; margin-bottom: 0.75rem; }
-      .about-detail { padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; }
-      .about-detail .detail-icon {
-        font-size: 1.5rem; color: var(--accent);
-        margin-bottom: 0.5rem;
-      }
-      .about-detail h4 {
-        font-size: 1rem; color: #fff; margin-bottom: 0.3rem;
-      }
-      .about-detail p { color: var(--text-dim); font-size: 0.85rem; }
-
-      /* ===== TIMELINE ===== */
-      .timeline { position: relative; max-width: 900px; margin: 0 auto; }
-      .timeline::before {
-        content: ""; position: absolute;
-        left: 0; top: 0; width: 2px; height: 100%;
-        background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
-        border-radius: 2px;
-      }
-      .tl-item {
-        position: relative; margin-bottom: 2rem; padding-left: 40px;
-      }
-      .tl-dot {
-        position: absolute; left: -5px; top: 10px;
-        width: 12px; height: 12px; border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0 4px rgba(108,99,255,0.15), 0 0 20px rgba(108,99,255,0.3);
-        z-index: 2;
-      }
-      .tl-card { padding: 1.5rem; }
-      .tl-date {
-        color: var(--accent); font-weight: 600;
-        font-size: 0.8rem; text-transform: uppercase;
-        letter-spacing: 0.05em; margin-bottom: 0.4rem;
-      }
-      .tl-title { font-size: 1.2rem; color: #fff; margin-bottom: 0.2rem; }
-      .tl-company { color: var(--accent2); font-weight: 500; font-size: 0.9rem; margin-bottom: 0.6rem; }
-      .tl-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.8; }
-      .tl-desc ul { list-style: none; padding: 0; }
-      .tl-desc li { margin-bottom: 0.3rem; padding-left: 1.1rem; position: relative; }
-      .tl-desc li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
-
-      /* ===== PROJECTS — HORIZONTAL SCROLL ===== */
-      .projects-scroll-wrapper {
-        overflow-x: auto; overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 1rem;
-        scrollbar-width: none;
-      }
-      .projects-scroll-wrapper::-webkit-scrollbar { display: none; }
-      .projects-track {
-        display: flex; gap: 1.5rem;
-        padding: 0 2rem;
-        width: max-content;
-      }
-      .project-card {
-        width: 420px; flex-shrink: 0;
-        scroll-snap-align: start;
-      }
-      .project-card .p-content { padding: 1.75rem; }
-      .p-tag {
-        display: inline-block; padding: 0.2rem 0.7rem;
-        border-radius: 6px; font-size: 0.7rem; font-weight: 600;
-        margin-bottom: 0.75rem; text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-      .p-tag.viz { background: rgba(108,99,255,0.15); color: var(--accent); }
-      .p-tag.game { background: rgba(255,107,157,0.15); color: var(--accent3); }
-      .p-tag.data { background: rgba(0,212,170,0.15); color: var(--accent2); }
-      .p-tag.event { background: rgba(245,158,11,0.15); color: var(--accent4); }
-      .p-title { font-size: 1.25rem; color: #fff; margin-bottom: 0.6rem; }
-      .p-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
-      .p-link {
-        display: inline-flex; align-items: center; gap: 0.4rem;
-        padding: 0.5rem 1rem; border-radius: 8px;
-        font-weight: 600; font-size: 0.85rem;
-        background: var(--accent); color: white;
-        transition: all 0.3s;
-      }
-      .p-link:hover { background: var(--accent2); transform: translateY(-2px); }
-
-      /* Tableau detail projects (full-width) */
-      .projects-detail { margin-top: 3rem; }
-      .projects-detail .project-full {
-        margin-bottom: 2rem; padding: 2rem;
-      }
-      .project-full .p-title { font-size: 1.3rem; margin-bottom: 0.6rem; }
-      .project-full .p-desc { margin-bottom: 1rem; }
-      .tableauPlaceholder { width: 100%; min-height: 600px; margin-top: 1rem; }
-      .project-embed-container {
-        width: 100%; min-height: 500px; margin-top: 1rem;
-        border-radius: 12px; overflow: hidden; background: rgba(0,0,0,0.3);
-      }
-      .project-embed { width: 100%; min-height: 500px; border: none; }
-
-      /* ===== SKILLS — ORBITING GRID ===== */
-      .skills-orbit-container {
-        display: flex; align-items: center; justify-content: center;
-        gap: 4rem; flex-wrap: wrap;
-      }
-      .skills-rings-visual {
-        position: relative; width: 320px; height: 320px;
-        flex-shrink: 0;
-      }
-      .orbit-ring {
-        position: absolute; border-radius: 50%;
-        border: 1px solid var(--border);
-        animation: orbitSpin linear infinite;
-      }
-      .orbit-ring.r1 { width: 200px; height: 200px; top: 60px; left: 60px; animation-duration: 20s; }
-      .orbit-ring.r2 { width: 280px; height: 280px; top: 20px; left: 20px; animation-duration: 30s; animation-direction: reverse; }
-      .orbit-ring.r3 { width: 320px; height: 320px; top: 0; left: 0; animation-duration: 40s; }
-      @keyframes orbitSpin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
-      .orbit-node {
-        position: absolute; width: 44px; height: 44px;
-        border-radius: 12px; background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 0.7rem; font-weight: 700; color: var(--accent);
-        transition: all 0.3s;
-      }
-      .orbit-node:hover {
-        background: var(--accent); color: #fff;
-        box-shadow: 0 0 20px rgba(108,99,255,0.5);
-        transform: scale(1.2);
-      }
-      .skills-center-label {
-        position: absolute; top: 50%; left: 50%;
-        transform: translate(-50%, -50%);
-        text-align: center;
-      }
-      .skills-center-label .num {
-        font-size: 2.5rem; font-weight: 800;
-        font-family: var(--font-display);
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .skills-center-label span { display: block; font-size: 0.75rem; color: var(--text-dim); }
-
-      .skills-list { flex: 1; min-width: 280px; }
-      .skill-row {
-        display: flex; align-items: center; gap: 1rem;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .skill-row:last-child { border-bottom: none; }
-      .skill-name { font-size: 0.9rem; font-weight: 600; color: #fff; width: 100px; }
-      .skill-bar-wrap {
-        flex: 1; height: 6px; background: rgba(255,255,255,0.05);
-        border-radius: 6px; overflow: hidden;
-      }
-      .skill-bar-fill {
-        height: 100%; border-radius: 6px;
-        background: linear-gradient(90deg, var(--accent), var(--accent2));
-        width: 0%; transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
-      }
-      .skill-pct { font-size: 0.85rem; font-weight: 700; color: var(--accent); width: 40px; text-align: right; }
-
-      /* ===== AWARDS ===== */
-      .awards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1.25rem;
-      }
-      .award-card { padding: 1.5rem; }
-      .award-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-      .award-title { font-size: 1.05rem; color: #fff; margin-bottom: 0.4rem; }
-      .award-date { color: var(--accent); font-weight: 600; font-size: 0.8rem; margin-bottom: 0.2rem; }
-      .award-org { color: var(--accent2); font-weight: 500; font-size: 0.85rem; margin-bottom: 0.6rem; }
-      .award-desc { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
-
-      /* ===== TESTIMONIALS ===== */
-      .testimonials-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-        gap: 1.25rem;
-      }
-      .test-card { padding: 2rem; }
-      .quote-icon { font-size: 2rem; color: var(--accent); opacity: 0.2; margin-bottom: 1rem; }
-      .test-text { color: var(--text-dim); font-style: italic; line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.9rem; }
-      .test-author { display: flex; align-items: center; gap: 1rem; }
-      .test-img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); }
-      .author-name { font-weight: 600; color: #fff; font-size: 0.9rem; }
-      .author-role { color: var(--text-dim); font-size: 0.8rem; }
-
-      /* ===== FOOTER ===== */
-      footer {
-        position: relative; z-index: 1;
-        border-top: 1px solid var(--border);
-        padding: 4rem 0 2rem; text-align: center;
-      }
-      footer h3 {
-        font-size: 1.6rem; margin-bottom: 0.75rem;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      footer p { color: var(--text-dim); margin-bottom: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
-
-      /* ===== THEME TOGGLE ===== */
-      .theme-toggle {
-        width: 36px; height: 36px; border-radius: 10px;
-        background: var(--bg-card); border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: center;
-        color: var(--text-dim); font-size: 1rem;
-        transition: all 0.3s; margin-left: auto;
-      }
-      .theme-toggle:hover { color: var(--accent4); background: rgba(245,158,11,0.1); border-color: var(--accent4); }
-      .theme-toggle .icon-sun { display: none; }
-      .theme-toggle .icon-moon { display: block; }
-      html.light .theme-toggle .icon-sun { display: block; }
-      html.light .theme-toggle .icon-moon { display: none; }
-
-      /* Light theme */
-      html.light {
-        --bg: #f5f5f7; --bg-elevated: #ffffff; --bg-card: rgba(0,0,0,0.03);
-        --bg-card-hover: rgba(0,0,0,0.06); --text: #1a1a2e; --text-dim: #6b7280;
-        --border: rgba(0,0,0,0.08);
-      }
-      html.light body { background: var(--bg); }
-      html.light .gradient-mesh { opacity: 0.2; }
-      html.light #scene-container { opacity: 0.3; }
-      html.light nav { background: rgba(255,255,255,0.7); }
-      html.light nav.scrolled { background: rgba(255,255,255,0.95); }
-      html.light .hero-title { color: var(--text); }
-      html.light .glass { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.08); }
-      html.light .glass:hover { background: rgba(255,255,255,0.85); border-color: rgba(108,99,255,0.2); }
-      html.light .stat-item { background: var(--bg-elevated); }
-      html.light footer { border-color: var(--border); }
-      html.light .cmd-palette-overlay { background: rgba(0,0,0,0.4); }
-      html.light .cmd-palette { background: #fff; border-color: rgba(0,0,0,0.1); }
-      html.light .cmd-input { background: #f5f5f7; color: var(--text); border-color: rgba(0,0,0,0.1); }
-      html.light .cmd-item:hover, html.light .cmd-item.active { background: rgba(108,99,255,0.08); }
-      html.light .cmd-item-title { color: var(--text); }
-      html.light .code-block { background: #1e1e2e; }
-      html.light .kbd-bar { background: rgba(255,255,255,0.85); border-color: rgba(0,0,0,0.08); }
-
-      /* ===== COMMAND PALETTE ===== */
-      .cmd-palette-overlay {
-        position: fixed; inset: 0; z-index: 10000;
-        background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
-        display: flex; align-items: flex-start; justify-content: center;
-        padding-top: 20vh; opacity: 0; pointer-events: none;
-        transition: opacity 0.2s ease;
-      }
-      .cmd-palette-overlay.open { opacity: 1; pointer-events: all; }
-      .cmd-palette {
-        width: 560px; max-width: 90vw;
-        background: var(--bg-elevated); border: 1px solid var(--border);
-        border-radius: 16px; overflow: hidden;
-        box-shadow: 0 24px 80px rgba(0,0,0,0.5);
-        transform: scale(0.95) translateY(-10px);
-        transition: transform 0.2s ease;
-      }
-      .cmd-palette-overlay.open .cmd-palette { transform: scale(1) translateY(0); }
-      .cmd-input-wrap { padding: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
-      .cmd-input-wrap i { color: var(--text-dim); font-size: 1.1rem; }
-      .cmd-input {
-        flex: 1; background: none; border: none; outline: none;
-        font-size: 1rem; color: var(--text); font-family: var(--font);
-      }
-      .cmd-input::placeholder { color: var(--text-dim); }
-      .cmd-kbd { font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-dim); font-family: var(--font); }
-      .cmd-results { max-height: 320px; overflow-y: auto; padding: 0.5rem; }
-      .cmd-results::-webkit-scrollbar { width: 4px; }
-      .cmd-results::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-      .cmd-item {
-        display: flex; align-items: center; gap: 0.75rem;
-        padding: 0.65rem 0.75rem; border-radius: 10px;
-        transition: background 0.15s; cursor: pointer;
-      }
-      .cmd-item:hover, .cmd-item.active { background: rgba(108,99,255,0.1); }
-      .cmd-item-icon {
-        width: 32px; height: 32px; border-radius: 8px;
-        background: var(--bg-card); border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 0.9rem; color: var(--accent); flex-shrink: 0;
-      }
-      .cmd-item-title { font-weight: 500; font-size: 0.9rem; color: #fff; }
-      .cmd-item-desc { font-size: 0.75rem; color: var(--text-dim); }
-      .cmd-footer {
-        padding: 0.6rem 1rem; border-top: 1px solid var(--border);
-        display: flex; gap: 1rem; justify-content: center;
-      }
-      .cmd-footer span { font-size: 0.7rem; color: var(--text-dim); display: flex; align-items: center; gap: 0.3rem; }
-
-      /* ===== TYPING ANIMATION ===== */
-      .typing-wrapper {
-        display: inline-flex; align-items: center; gap: 0.3rem;
-        font-family: 'Space Grotesk', monospace;
-      }
-      .typing-prefix { color: var(--accent2); }
-      .typing-text { color: var(--accent); min-width: 1ch; }
-      .typing-cursor {
-        display: inline-block; width: 2px; height: 1.1em;
-        background: var(--accent); margin-left: 2px;
-        animation: blink 1s step-end infinite;
-      }
-      @keyframes blink { 50% { opacity: 0; } }
-
-      /* ===== CODE SNIPPET ===== */
-      .code-block {
-        background: rgba(13,13,20,0.9); border: 1px solid var(--border);
-        border-radius: 14px; overflow: hidden;
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-        font-size: 0.78rem; line-height: 1.7;
-        max-width: 520px; margin: 2.5rem auto 0;
-      }
-      .code-header {
-        display: flex; align-items: center; gap: 0.5rem;
-        padding: 0.6rem 1rem; border-bottom: 1px solid var(--border);
-        background: rgba(255,255,255,0.02);
-      }
-      .code-dot { width: 10px; height: 10px; border-radius: 50%; }
-      .code-dot.red { background: #ff5f57; }
-      .code-dot.yellow { background: #ffbd2e; }
-      .code-dot.green { background: #28c840; }
-      .code-filename { margin-left: 0.5rem; color: var(--text-dim); font-size: 0.72rem; }
-      .code-body { padding: 1rem 1.25rem; overflow-x: auto; }
-      .code-body .ln { color: rgba(255,255,255,0.15); user-select: none; display: inline-block; width: 2ch; text-align: right; margin-right: 1.25rem; }
-      .code-body .kw { color: #c678dd; }
-      .code-body .fn { color: #61afef; }
-      .code-body .str { color: #98c379; }
-      .code-body .cm { color: #5c6370; font-style: italic; }
-      .code-body .num { color: #d19a66; }
-      .code-body .prop { color: #e06c75; }
-      .code-body .bool { color: #d19a66; }
-      .code-body .op { color: #56b6c2; }
-
-      /* ===== GITHUB HEATMAP ===== */
-      .heatmap-section { padding: 80px 0; }
-      .heatmap-wrap {
-        display: flex; flex-direction: column; align-items: center;
-        padding: 2rem; border-radius: 16px;
-        background: var(--bg-card); border: 1px solid var(--border);
-      }
-      .heatmap-header {
-        display: flex; align-items: center; justify-content: space-between;
-        width: 100%; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
-      }
-      .heatmap-title {
-        display: flex; align-items: center; gap: 0.75rem;
-        font-size: 1rem; font-weight: 600; color: #fff;
-      }
-      .heatmap-title i { color: var(--accent2); font-size: 1.2rem; }
-      .heatmap-legend {
-        display: flex; align-items: center; gap: 0.4rem;
-        font-size: 0.7rem; color: var(--text-dim);
-      }
-      .heatmap-legend .swatch {
-        width: 10px; height: 10px; border-radius: 2px;
-      }
-      .heatmap-grid {
-        display: grid;
-        grid-template-columns: repeat(52, 1fr);
-        grid-template-rows: repeat(7, 1fr);
-        gap: 3px; width: 100%;
-      }
-      .heatmap-cell {
-        aspect-ratio: 1; border-radius: 2px;
-        background: rgba(255,255,255,0.03);
-        transition: all 0.2s;
-      }
-      .heatmap-cell:hover { transform: scale(1.8); z-index: 2; }
-      .heatmap-cell.l1 { background: rgba(108,99,255,0.2); }
-      .heatmap-cell.l2 { background: rgba(108,99,255,0.4); }
-      .heatmap-cell.l3 { background: rgba(108,99,255,0.65); }
-      .heatmap-cell.l4 { background: var(--accent); }
-      .heatmap-stats {
-        display: flex; gap: 2rem; margin-top: 1.25rem; flex-wrap: wrap;
-        justify-content: center;
-      }
-      .heatmap-stat { text-align: center; }
-      .heatmap-stat .val {
-        font-size: 1.5rem; font-weight: 800;
-        font-family: var(--font-display);
-        color: var(--accent);
-      }
-      .heatmap-stat .lbl { font-size: 0.75rem; color: var(--text-dim); }
-
-      /* ===== STATUS DASHBOARD ===== */
-      .dashboard-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 1rem;
-      }
-      .dash-card {
-        padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;
-      }
-      .dash-card-header {
-        display: flex; align-items: center; justify-content: space-between;
-      }
-      .dash-card-label { font-size: 0.8rem; color: var(--text-dim); font-weight: 500; }
-      .dash-card-status {
-        font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.5rem;
-        border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em;
-      }
-      .status-green { background: rgba(0,212,170,0.15); color: var(--accent2); }
-      .status-blue { background: rgba(108,99,255,0.15); color: var(--accent); }
-      .dash-card-value {
-        font-size: 2rem; font-weight: 800;
-        font-family: var(--font-display); color: #fff;
-      }
-      .dash-card-meta { font-size: 0.75rem; color: var(--text-dim); }
-      .dash-sparkline {
-        height: 40px; display: flex; align-items: flex-end;
-        gap: 2px; margin-top: 0.5rem;
-      }
-      .spark-bar {
-        flex: 1; border-radius: 2px;
-        background: linear-gradient(to top, var(--accent), rgba(108,99,255,0.3));
-        transition: height 0.5s cubic-bezier(0.4,0,0.2,1);
-      }
-
-      /* ===== KEYBOARD SHORTCUTS BAR ===== */
-      .kbd-bar {
-        position: fixed; bottom: 1rem; left: 50%;
-        transform: translateX(-50%);
-        z-index: 998; display: flex; gap: 1rem;
-        padding: 0.5rem 1.25rem; border-radius: 12px;
-        background: rgba(13,13,20,0.8);
-        backdrop-filter: blur(16px); border: 1px solid var(--border);
-        opacity: 0; transform: translateX(-50%) translateY(20px);
-        transition: all 0.4s ease;
-        pointer-events: none;
-      }
-      .kbd-bar.visible { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: all; }
-      .kbd-hint {
-        display: flex; align-items: center; gap: 0.4rem;
-        font-size: 0.72rem; color: var(--text-dim); white-space: nowrap;
-      }
-      .kbd {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-width: 22px; height: 22px; padding: 0 0.35rem;
-        border-radius: 5px; font-size: 0.65rem; font-weight: 600;
-        background: var(--bg-card); border: 1px solid var(--border);
-        color: var(--text); font-family: var(--font);
-      }
-
-      /* ===== FAB ===== */
-      #scrollToTop {
-        position: fixed; bottom: 2rem; right: 2rem;
-        width: 44px; height: 44px; border-radius: 12px;
-        background: var(--accent); color: white;
-        border: none; display: flex;
-        align-items: center; justify-content: center;
-        font-size: 1.1rem; z-index: 999;
-        opacity: 0; transform: translateY(20px);
-        transition: all 0.3s; cursor: none;
-        box-shadow: 0 4px 20px rgba(108,99,255,0.4);
-      }
-      #scrollToTop.visible { opacity: 1; transform: translateY(0); }
-      #scrollToTop:hover { background: #8b5cf6; transform: translateY(-3px); }
-
-      /* ===== KEYFRAMES ===== */
-      @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-
-      /* ===== RESPONSIVE ===== */
-      @media (max-width: 900px) {
-        .hero { grid-template-columns: 1fr; padding: 120px 2rem 60px; gap: 2rem; }
-        .hero-right { height: 300px; }
-        .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        .about-bento { grid-template-columns: 1fr; }
-        .about-photo { grid-row: auto; max-width: 300px; margin: 0 auto; }
-        .about-bio { grid-column: auto; }
-        .skills-orbit-container { flex-direction: column; }
-        nav { left: 1rem; right: 1rem; transform: none; }
-      }
-      @media (max-width: 768px) {
-        .nav-menu {
-          display: none; position: fixed;
-          top: 80px; left: 1rem; right: 1rem;
-          background: rgba(13,13,20,0.98);
-          backdrop-filter: blur(20px);
-          flex-direction: column; padding: 1rem;
-          border-radius: 16px; border: 1px solid var(--border);
-        }
-        .nav-menu.active { display: flex; }
-        .nav-toggle { display: flex; }
-        .testimonials-grid { grid-template-columns: 1fr; }
-        body { cursor: auto; }
-        a, button { cursor: auto; }
-        .cursor-dot, .cursor-ring { display: none; }
-        .project-card { width: 320px; }
-      }
-      @media (max-width: 480px) {
-        section { padding: 80px 0; }
-        .stats-grid { grid-template-columns: 1fr 1fr; }
-        .awards-grid { grid-template-columns: 1fr; }
-        .project-card { width: 280px; }
-      }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manoj Khatiwada, full-stack developer and business analyst</title>
+    <meta name="description" content="Manoj Khatiwada is a full-stack developer and business analyst in Kansas City, building high-traffic web apps and data dashboards.">
+    <meta property="og:title" content="Manoj Khatiwada">
+    <meta property="og:description" content="Full-stack developer and business analyst in Kansas City, Missouri.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://manojkhatiwada.github.io/">
+    <meta property="og:image" content="https://manojkhatiwada.github.io/assets/img/social-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="assets/img/portrait-points.png">
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <script>
+      document.documentElement.classList.add('js');
+      // "live" turns on the 3D hero; hero.js removes it again if something fails to load.
+      if (window.WebGLRenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('live');
+    </script>
   </head>
-  <body>
-
-    <!-- Custom cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
-
-    <!-- Backgrounds -->
-    <div class="gradient-mesh"></div>
-    <div id="scene-container"></div>
-
-    <!-- Scroll progress -->
-    <div id="scroll-progress"></div>
-
-    <!-- Command Palette -->
-    <div class="cmd-palette-overlay" id="cmdOverlay">
-      <div class="cmd-palette">
-        <div class="cmd-input-wrap">
-          <i class="bi bi-search"></i>
-          <input class="cmd-input" id="cmdInput" placeholder="Search sections, links, actions..." autocomplete="off" />
-          <span class="cmd-kbd">ESC</span>
-        </div>
-        <div class="cmd-results" id="cmdResults"></div>
-        <div class="cmd-footer">
-          <span><span class="cmd-kbd">&uarr;&darr;</span> navigate</span>
-          <span><span class="cmd-kbd">Enter</span> select</span>
-          <span><span class="cmd-kbd">Esc</span> close</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav>
-      <div class="nav-container">
-        <a href="#" class="nav-logo">MK</a>
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="games.html">Games</a></li>
-        </ul>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <i class="bi bi-moon-fill icon-moon"></i>
-          <i class="bi bi-sun-fill icon-sun"></i>
-        </button>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- ===== HERO ===== -->
-    <section id="home">
-      <div class="hero">
-        <div class="hero-left">
-          <div class="hero-badge"><span class="dot"></span> Available for work</div>
-          <h1 class="hero-title">
-            Hi, I'm<br>
-            <span class="glitch gradient-text" data-text="Manoj Khatiwada">Manoj Khatiwada</span>
-          </h1>
-          <p class="hero-subtitle">
-            <span class="typing-wrapper"><span class="typing-prefix">$&gt;</span> <span class="typing-text" id="typingText"></span><span class="typing-cursor"></span></span><br>
-            Crafting scalable apps and turning complex data into actionable insights.
-          </p>
-          <div class="social-links">
-            <a href="https://twitter.com/reckless_mk" target="_blank" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
-            <a href="https://www.linkedin.com/in/manoj-khatiwada" target="_blank" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-            <a href="https://github.com/manojkhatiwada" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-            <a href="https://www.hackerrank.com/manojkhatiwada" target="_blank" aria-label="HackerRank"><i class="bi bi-code-slash"></i></a>
-          </div>
-          <div class="cta-buttons">
-            <a href="#projects" class="btn btn-primary">View My Work</a>
-            <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/1586602'});return false;" class="btn btn-secondary">Schedule a Call</a>
-          </div>
-        </div>
-        <div class="hero-right" id="heroGlobe">
-          <div class="code-block reveal" style="position:absolute;bottom:0;left:0;right:0;z-index:2;">
-            <div class="code-header">
-              <span class="code-dot red"></span>
-              <span class="code-dot yellow"></span>
-              <span class="code-dot green"></span>
-              <span class="code-filename">developer.ts</span>
-            </div>
-            <div class="code-body">
-<span class="ln">1</span><span class="kw">const</span> <span class="fn">developer</span> <span class="op">=</span> {
-<span class="ln">2</span>  <span class="prop">name</span>: <span class="str">"Manoj Khatiwada"</span>,
-<span class="ln">3</span>  <span class="prop">role</span>: <span class="str">"Full-Stack Dev &amp; Analyst"</span>,
-<span class="ln">4</span>  <span class="prop">stack</span>: [<span class="str">"Angular"</span>, <span class="str">"Java"</span>, <span class="str">"Python"</span>],
-<span class="ln">5</span>  <span class="prop">focus</span>: [<span class="str">"Product"</span>, <span class="str">"Data"</span>, <span class="str">"UX"</span>],
-<span class="ln">6</span>  <span class="prop">open_to_work</span>: <span class="bool">true</span>,
-<span class="ln">7</span>}; <span class="cm">// Let's build something</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Strip -->
-    <div class="stats-strip reveal">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number" data-count="450000">0</div>
-          <div class="stat-label">Monthly Users Served</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-count="3">0</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-count="500">0</div>
-          <div class="stat-label">Data Records Migrated</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-count="4">0</div>
-          <div class="stat-label">Awards Earned</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== STATUS DASHBOARD ===== -->
-    <section id="dashboard" style="padding:80px 0;">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Live Metrics</div>
-          <h2>Status Dashboard</h2>
-          <p>Real-time overview of portfolio performance and activity.</p>
-        </div>
-        <div class="dashboard-grid">
-          <div class="dash-card glass tilt stagger">
-            <div class="dash-card-header">
-              <span class="dash-card-label">Portfolio Uptime</span>
-              <span class="dash-card-status status-green">Operational</span>
-            </div>
-            <div class="dash-card-value" id="dashUptime">99.9%</div>
-            <div class="dash-card-meta">Last 90 days &middot; GitHub Pages</div>
-            <div class="dash-sparkline" id="sparkUptime"></div>
-          </div>
-          <div class="dash-card glass tilt stagger">
-            <div class="dash-card-header">
-              <span class="dash-card-label">Avg Response Time</span>
-              <span class="dash-card-status status-green">Fast</span>
-            </div>
-            <div class="dash-card-value">42<span style="font-size:1rem;color:var(--text-dim)">ms</span></div>
-            <div class="dash-card-meta">CDN-optimized &middot; Global edge</div>
-            <div class="dash-sparkline" id="sparkLatency"></div>
-          </div>
-          <div class="dash-card glass tilt stagger">
-            <div class="dash-card-header">
-              <span class="dash-card-label">Deployments</span>
-              <span class="dash-card-status status-blue">Active</span>
-            </div>
-            <div class="dash-card-value" id="dashDeploys">127</div>
-            <div class="dash-card-meta">This year &middot; CI/CD via GitHub Actions</div>
-            <div class="dash-sparkline" id="sparkDeploys"></div>
-          </div>
-          <div class="dash-card glass tilt stagger">
-            <div class="dash-card-header">
-              <span class="dash-card-label">Commits</span>
-              <span class="dash-card-status status-blue">Growing</span>
-            </div>
-            <div class="dash-card-value" id="dashCommits">1.2K</div>
-            <div class="dash-card-meta">All-time &middot; Open source contributions</div>
-            <div class="dash-sparkline" id="sparkCommits"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
-    <section id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">About</div>
-          <h2>Crafting Digital Solutions</h2>
-          <p>Bridging the gap between technical innovation and business objectives.</p>
-        </div>
-        <div class="about-bento">
-          <div class="about-photo glass tilt stagger">
-            <img src="assets/img/me-bkg.jpg" alt="Manoj Khatiwada" />
-          </div>
-          <div class="about-bio glass stagger">
-            <h3>Data-Driven Precision</h3>
-            <p>
-              As a full-stack developer with a strong foundation in business
-              analytics, I bridge the gap between technical innovation and
-              business objectives. My journey combines rigorous academic
-              training in Information Systems and hands-on experience building
-              production-grade applications that serve hundreds of thousands of users.
-            </p>
-            <p>
-              I thrive in environments where data meets design, creating
-              solutions that are not only technically sound but also
-              strategically aligned with organizational goals. From optimizing
-              payment portals that boost revenue to engineering speech analysis
-              pipelines for call centers, I focus on delivering measurable impact.
-            </p>
-            <p>
-              What drives me is the challenge of transforming complex
-              requirements into elegant, scalable solutions&mdash;whether that's
-              reducing a 20-minute process to 50 seconds or visualizing
-              agricultural data to uncover meaningful trends.
-            </p>
-          </div>
-          <div class="about-detail glass stagger">
-            <div class="detail-icon"><i class="bi bi-geo-alt"></i></div>
-            <h4>Kansas City, MO</h4>
-            <p>Based in the heart of the Midwest</p>
-          </div>
-          <div class="about-detail glass stagger">
-            <div class="detail-icon"><i class="bi bi-briefcase"></i></div>
-            <h4>Open to Opportunities</h4>
-            <p>Full-time &amp; contract roles</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== GITHUB ACTIVITY ===== -->
-    <div class="heatmap-section">
-      <div class="container">
-        <div class="heatmap-wrap reveal">
-          <div class="heatmap-header">
-            <div class="heatmap-title"><i class="bi bi-github"></i> Contribution Activity</div>
-            <div class="heatmap-legend">
-              Less
-              <span class="swatch" style="background:rgba(255,255,255,0.03)"></span>
-              <span class="swatch" style="background:rgba(108,99,255,0.2)"></span>
-              <span class="swatch" style="background:rgba(108,99,255,0.4)"></span>
-              <span class="swatch" style="background:rgba(108,99,255,0.65)"></span>
-              <span class="swatch" style="background:var(--accent)"></span>
-              More
-            </div>
-          </div>
-          <div class="heatmap-grid" id="heatmapGrid"></div>
-          <div class="heatmap-stats">
-            <div class="heatmap-stat"><div class="val" id="heatTotal">847</div><div class="lbl">contributions this year</div></div>
-            <div class="heatmap-stat"><div class="val">12</div><div class="lbl">day streak</div></div>
-            <div class="heatmap-stat"><div class="val">23</div><div class="lbl">repos contributed to</div></div>
-            <div class="heatmap-stat"><div class="val">6</div><div class="lbl">PRs merged this month</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== EDUCATION ===== -->
-    <section id="education">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Education</div>
-          <h2>Academic Background</h2>
-        </div>
-        <div class="timeline">
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">2023 &ndash; 2025</div>
-              <h3 class="tl-title">M.S. Information Systems &amp; Business Analytics</h3>
-              <div class="tl-company">Park University, Parkville, MO</div>
-              <div class="tl-desc">
-                <strong>Relevant Courses:</strong>
-                <ul>
-                  <li>Web &amp; Marketing Analytics</li>
-                  <li>Data Analytics for Business Analytics</li>
-                  <li>System Analysis and Design</li>
-                  <li>Survey of Predictive Analytical Techniques</li>
-                  <li>Applied Data Mining Analysis of Big Data</li>
-                  <li>Data Visualization</li>
-                </ul>
+  <body class="home" id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="#home">Manoj Khatiwada</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#awards">Awards</a>
+        <a href="games.html">Games</a>
+      </nav>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </header>
+    <main id="main">
+      <section class="stage" aria-label="Introduction">
+        <div class="pin">
+          <canvas aria-hidden="true"></canvas>
+          <div class="intro">
+            <div class="copy">
+              <h1><span>Manoj</span> <span>Khatiwada</span></h1>
+              <p>Full-stack developer and business analyst in Kansas City. I build scalable apps and turn complex data into decisions.</p>
+              <p class="open">Open to full-time and contract roles.</p>
+              <div class="actions">
+                <a class="button" href="#work">See my work</a>
+                <a class="button quiet" href="https://calendly.com/1586602">Schedule a call</a>
               </div>
             </div>
+            <div class="slot"><img src="assets/img/portrait-cartoon.webp" width="1100" height="1100" alt="Illustrated portrait of Manoj Khatiwada, smiling, in a white checked shirt"></div>
           </div>
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">2018 &ndash; 2022</div>
-              <h3 class="tl-title">B.S. Business Administration Management</h3>
-              <div class="tl-company">Park University, Parkville, MO</div>
-              <div class="tl-desc">
-                <ul>
-                  <li>Minor in Human Resources Management</li>
-                  <li>Certificate in Project Management</li>
-                  <li>Certificate in Entrepreneurship</li>
-                </ul>
-              </div>
+          <div class="result">
+            <h2>A 20-minute search now takes 50 seconds</h2>
+            <div class="race">
+              <div class="before"><p><b>20 minutes</b> by hand, before</p><i></i></div>
+              <div class="after"><p><b>50 seconds</b> after I automated it at UGA Finance</p><i></i></div>
             </div>
+            <p class="key">Drawn to scale<span class="dots">: each dot is one second</span>.</p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== EXPERIENCE ===== -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Experience</div>
-          <h2>Professional Journey</h2>
-          <p>Building impactful products across web development and business analysis.</p>
+      <section class="band" aria-label="Key figures">
+        <div class="wrap">
+          <dl class="facts">
+            <div><dt>monthly visits to the web app I designed features for</dt><dd>450,000</dd></div>
+            <div><dt>courses audited for Park University</dt><dd>1,245</dd></div>
+            <div><dt>faculty records migrated to Workday</dt><dd>500+</dd></div>
+          </dl>
         </div>
-        <div class="timeline">
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">Jan 2024 &ndash; Present</div>
-              <h3 class="tl-title">Web Application Developer II</h3>
-              <div class="tl-company">UGA Finance, Kansas City, MO</div>
-              <div class="tl-desc"><ul>
-                <li>Developed and maintained web applications using modern frameworks and technologies</li>
-                <li>Collaborated with cross-functional teams to define, design, and ship new features</li>
-                <li>Ensured the performance, quality, and responsiveness of applications</li>
-                <li>Participated in code reviews and provided constructive feedback to peers</li>
-                <li>Stayed up-to-date with emerging trends and technologies in web development</li>
-              </ul></div>
-            </div>
-          </div>
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">June 2023 &ndash; July 2025</div>
-              <h3 class="tl-title">Graduate Research Assistant</h3>
-              <div class="tl-company">Park University, Parkville, MO</div>
-              <div class="tl-desc"><ul>
-                <li>Pioneered strategic initiatives in residential life, shaping impactful onboarding and RA training programs</li>
-                <li>Oversaw a team of 14 Residence Assistants, 12 front desk assistants, and provided guidance to the Hall Council</li>
-                <li>Managed safety protocols and emergency response during on-call rotations for 2 dorms housing 400 students</li>
-                <li>Managed the budget for the Residence Life department ranging from $10,000 - $15,000</li>
-                <li>Developed and implemented a comprehensive residential life reporting model</li>
-                <li>Represented as student lead in Workday implementation</li>
-                <li>Facilitated data migration of 500+ faculty credentials and records from CX to Workday</li>
-                <li>Audited syllabus and textbook on 1,245 courses</li>
-              </ul></div>
-            </div>
-          </div>
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">May 2022 &ndash; Dec 2024</div>
-              <h3 class="tl-title">Web Application Developer I</h3>
-              <div class="tl-company">UGA Finance, Kansas City, MO</div>
-              <div class="tl-desc"><ul>
-                <li>Designed features for high traffic web app with 450,000 monthly visits</li>
-                <li>Revamped consumer payment portal to accommodate various payment plans aiming to boost revenue</li>
-                <li>Connected RESTful API with vendors to pull credit reports, identification and sign contracts</li>
-                <li>Built features such as email/phone verification, email payment receipts, resolving consumer fraud verification</li>
-                <li>Optimized background search from a 20-minute manual process to a swift 50 seconds operation</li>
-                <li>Built API and user-interface to support product/services return and refunds</li>
-              </ul></div>
-            </div>
-          </div>
-          <div class="tl-item stagger">
-            <div class="tl-dot"></div>
-            <div class="tl-card glass tilt">
-              <div class="tl-date">May 2022 &ndash; May 2023</div>
-              <h3 class="tl-title">Associate Business Analyst</h3>
-              <div class="tl-company">UGA Finance, Kansas City, MO</div>
-              <div class="tl-desc"><ul>
-                <li>Automated SMS/Call campaigns for a call center with 50+ agents and engineered speech analysis pipelines</li>
-                <li>Streamlined call routing process for inbound/outbound phone calls for newly established offshore call center</li>
-                <li>Documented credit origination process using flowcharts, business process diagram, and swimlane diagrams</li>
-                <li>Performed detailed unit testing, documented test cases for comprehensive system validation</li>
-              </ul></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Projects</div>
-          <h2>Featured Work</h2>
-          <p>Scroll horizontally to explore my projects.</p>
+      <section class="band work" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <h2 id="work-title">Selected work</h2>
+          <div class="dash">
+            <article>
+              <a href="https://medium.com/@manoj.khatiwada.019/book-the-6-am-flight-34-million-flights-explain-why-7025148ad2a3">
+                <span class="shot chart" role="img" aria-label="Column chart: 9.7% of 6 AM departures arrive late, rising through the day to 31.6% at 7 PM">
+                  <span class="title">Flights arriving 15 or more minutes late, by departure hour</span>
+                  <span class="bars">
+                    <span><i style="height:26.9%"></i></span>
+                    <span class="hot"><b>9.7%</b><i style="height:30.7%"></i><em>6 AM</em></span>
+                    <span><i style="height:39.2%"></i></span>
+                    <span><i style="height:44.9%"></i></span>
+                    <span><i style="height:49.7%"></i></span>
+                    <span><i style="height:54.7%"></i></span>
+                    <span><i style="height:60.4%"></i></span>
+                    <span><i style="height:66.8%"></i><em>Noon</em></span>
+                    <span><i style="height:71.8%"></i></span>
+                    <span><i style="height:80.7%"></i></span>
+                    <span><i style="height:86.1%"></i></span>
+                    <span><i style="height:92.1%"></i></span>
+                    <span><i style="height:95.6%"></i></span>
+                    <span><i style="height:98.4%"></i></span>
+                    <span class="hot"><b>31.6%</b><i style="height:100.0%"></i><em>7 PM</em></span>
+                    <span><i style="height:99.4%"></i></span>
+                    <span><i style="height:91.1%"></i></span>
+                    <span><i style="height:87.0%"></i></span>
+                    <span><i style="height:61.7%"></i></span>
+                  </span>
+                </span>
+                <div>
+                  <h3>Book the 6 AM flight</h3>
+                  <p>I analyzed 34 million US flights to find when, where and with whom delays happen. The safest bet is simple: leave early.</p>
+                  <span class="go">Read the analysis</span>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a href="https://mls-analytics.pages.dev/">
+                <span class="shot"><img src="assets/img/portfolio/mls.webp" width="1400" height="893" alt="MLS Analytics dashboard showing team form, betting odds and scoring charts" loading="lazy"></span>
+                <div>
+                  <h3>MLS Analytics</h3>
+                  <p>A live soccer dashboard built with Angular and D3: team form, match odds and scoring trends for seasons 2012 to 2025.</p>
+                  <span class="go">Open the dashboard</span>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a href="https://medium.com/@manoj.khatiwada.019/building-a-streaming-voice-ai-agent-79cdbf57e042">
+                <span class="shot chart" role="img" aria-label="Diagram: your voice streams through speech to text, a language model and text to speech, then back to you. Speaking again interrupts the reply.">
+                  <span class="title">Every stage streams into the next</span>
+                  <span class="flow"><span>Your voice</span><span>Speech to text</span><span>Language model</span><span>Text to speech</span><span>Yeti replies</span></span>
+                  <span class="title">Speak again at any point and the reply stops.</span>
+                </span>
+                <div>
+                  <h3>Yeti, a voice AI agent</h3>
+                  <p>A voice assistant on LiveKit that you can interrupt mid-sentence, because listening, thinking and speaking all overlap.</p>
+                  <span class="go">Read how it works</span>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a href="https://medium.com/@manoj.khatiwada.019/does-your-side-of-troost-get-fixed-slower-i-timed-864-000-kansas-city-311-requests-aca82d2951fc">
+                <span class="shot chart" role="img" aria-label="Bar chart: property violations take a median of 85 days east of Troost and 48 days west">
+                  <span class="title">Median days to resolve a property violation</span>
+                  <span class="lanes">
+                    <span class="hot">East of Troost <b>85</b><i style="width:100%"></i></span>
+                    <span>West of Troost <b>48</b><i style="width:56.5%"></i></span>
+                  </span>
+                </span>
+                <div>
+                  <h3>Does your side of Troost get fixed slower?</h3>
+                  <p>I timed 864,000 Kansas City 311 requests. Most get similar service on both sides of the avenue. Property violations don’t.</p>
+                  <span class="go">Read the analysis</span>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a href="https://medium.com/p/2726f72d7916">
+                <span class="shot chart" role="img" aria-label="Column chart: billing complaints stayed between 39,000 and 64,000 a year from 2015 to 2025, then reached 128,000 in 11 months of 2026">
+                  <span class="title">Billing complaints to the FCC each year, in thousands. 2026 covers 11 months.</span>
+                  <span class="bars">
+                    <span><i style="height:39.1%"></i><em>2015</em></span>
+                    <span><i style="height:50.0%"></i></span>
+                    <span><i style="height:41.4%"></i></span>
+                    <span><i style="height:33.6%"></i></span>
+                    <span><i style="height:31.2%"></i></span>
+                    <span><i style="height:32.0%"></i><em>2020</em></span>
+                    <span><i style="height:30.5%"></i></span>
+                    <span><i style="height:35.2%"></i></span>
+                    <span><i style="height:40.6%"></i></span>
+                    <span><i style="height:45.3%"></i></span>
+                    <span class="hot"><b>60</b><i style="height:46.9%"></i></span>
+                    <span class="hot"><b>128</b><i style="height:100.0%"></i><em>2026</em></span>
+                  </span>
+                </span>
+                <div>
+                  <h3>The complaint surge isn’t robocalls</h3>
+                  <p>I went through 3.8 million FCC complaints. The 2026 spike comes from phone bills, not unwanted calls.</p>
+                  <span class="go">Read the analysis</span>
+                </div>
+              </a>
+            </article>
+          </div>
+          <h3 class="more">More data investigations</h3>
+          <ul class="reads">
+            <li><a href="https://medium.com/@manoj.khatiwada.019/i-read-3-8-million-consumer-complaints-before-the-government-stopped-publishing-them-825ed188c982">I read 3.8 million consumer complaints before the government stopped publishing them</a> <span>Finance</span></li>
+            <li><a href="https://medium.com/@manoj.khatiwada.019/car-complaints-warn-before-recalls-just-not-very-loudly-d44e40c1e8b4">Car complaints warn before recalls, just not very loudly</a> <span>Auto safety</span></li>
+            <li><a href="https://medium.com/@manoj.khatiwada.019/the-fda-gets-2-6-million-medical-device-reports-a-year-half-are-written-from-a-template-257ce1837f22">Half of the FDA’s 2.6 million medical device reports are written from a template</a> <span>Health</span></li>
+            <li><a href="https://medium.com/@manoj.khatiwada.019/what-makes-patients-rate-a-hospital-9-out-of-10-whether-the-staff-talk-to-each-other-1634a438a19f">What makes patients rate a hospital 9 out of 10</a> <span>Health</span></li>
+            <li><a href="https://medium.com/p/3196e3ea920a">Austin saves 96% of its shelter animals, but dogs wait three times longer</a> <span>Cities</span></li>
+            <li><a href="https://medium.com/p/8f25daf18e5b">Seattle’s 911 calls didn’t drop 8%: two call types just disappeared</a> <span>Cities</span></li>
+            <li><a href="https://medium.com/@manoj.khatiwada.019/seattles-bike-commute-came-back-the-rush-hour-didn-t-0f47f249306f">Seattle’s bike commute came back, the rush hour didn’t</a> <span>Cities</span></li>
+          </ul>
+          <a class="go" href="https://medium.com/@manoj.khatiwada.019">All articles on Medium</a>
+          <h3 class="more">Tableau dashboards</h3>
+          <div class="trio">
+            <a href="https://public.tableau.com/views/WashingtonStateEnrollmentDashboard/Dashboard1">
+              <span class="shot"><img src="assets/img/portfolio/washington.webp" width="997" height="440" alt="Flow diagram linking academic years 2007 to 2022 to student type and then to each Washington institution" loading="lazy"></span>
+              <h4>Washington Education Analytics</h4>
+              <p>Enrollment trends across public and private institutions in Washington State, revealing demographic patterns and accessibility metrics.</p>
+            </a>
+            <a href="https://public.tableau.com/views/ManojFinalprojectDashboard2/CombinedDashboard">
+              <span class="shot"><img src="assets/img/portfolio/oregon.webp" width="537" height="329" alt="Treemap of library visits by Oregon county, led by Multnomah and Washington" loading="lazy"></span>
+              <h4>Oregon Library Usage</h4>
+              <p>Public library engagement across Oregon: visitor patterns, county by county, and community impact.</p>
+            </a>
+            <a href="https://public.tableau.com/views/CropsinMOoveryears/Dashboard1">
+              <span class="shot"><img src="assets/img/portfolio/missouri.webp" width="642" height="460" alt="Line charts of planted acres by year, split into crops that are increasing and decreasing" loading="lazy"></span>
+              <h4>Missouri Agricultural Trends</h4>
+              <p>Multi-year agricultural production across Missouri, showing which crops are gaining and losing ground.</p>
+            </a>
+          </div>
+          <div class="play">
+            <a href="cosmos.html">
+              <span class="scene"><img src="assets/img/portfolio/earth.webp" width="1200" height="700" alt="Earth drawn from thousands of coloured particles on a dark background" loading="lazy"></span>
+              <h3>Earth From Stars</h3>
+              <p>A 3D Earth built from 50,000 particles with Three.js. Rotate it through a full 360° in real time.</p>
+              <span class="go">Launch the globe</span>
+            </a>
+            <a href="games.html">
+              <span class="scene"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#151b2b" d="M0 0h400v320H0z"/><path d="M60 230h120v-110h110v60" fill="none" stroke="#4c85ff" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><circle cx="283" cy="182" r="4" fill="#0c0e12"/><circle cx="297" cy="182" r="4" fill="#0c0e12"/><rect x="274" y="236" width="32" height="32" rx="6" fill="#fff"/></svg></span>
+              <h3>Browser games</h3>
+              <p>Snake and Rock Paper Scissors, written in plain JavaScript and canvas.</p>
+              <span class="go">Play a game</span>
+            </a>
+          </div>
+          <div class="also">
+            <div>
+              <h3>Color Festival</h3>
+              <p>Organized a large-scale cultural celebration that brought diverse communities together.</p>
+              <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:6916231823823925248">See the festival on LinkedIn</a>
+            </div>
+            <div>
+              <h3>Upkey Career Platform</h3>
+              <p>Capstone project: an end-to-end career development platform integrating multiple technologies and APIs.</p>
+              <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:6771146763236728832">See the capstone on LinkedIn</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="projects-scroll-wrapper">
-        <div class="projects-track">
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag viz">3D / WebGL</span>
-              <h3 class="p-title">Earth From Stars</h3>
-              <p class="p-desc">Immersive 3D visualization rendering Earth using 50,000+ particles with Three.js. Supports full 360&deg; rotation and real-time interaction with color-coded geography.</p>
-              <a href="cosmos.html" target="_blank" class="p-link">Launch Experience <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag game">Games</span>
-              <h3 class="p-title">Interactive Game Collection</h3>
-              <p class="p-desc">Browser-based games showcasing JavaScript fundamentals, canvas manipulation, and game state management. Features Snake and Rock-Paper-Scissors.</p>
-              <a href="games.html" target="_blank" class="p-link">Play Games <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag data">Data Analytics</span>
-              <h3 class="p-title">Missouri Agricultural Trends</h3>
-              <p class="p-desc">Interactive Tableau dashboard analyzing multi-year agricultural production trends across Missouri, revealing patterns in crop yield variations.</p>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag data">Data Analytics</span>
-              <h3 class="p-title">Washington Education Analytics</h3>
-              <p class="p-desc">Analysis of enrollment trends across educational institutions in Washington State, revealing demographic patterns and accessibility metrics.</p>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag data">Data Analytics</span>
-              <h3 class="p-title">Oregon Library Usage</h3>
-              <p class="p-desc">Data-driven exploration of public library engagement across Oregon, analyzing visitor patterns and community impact.</p>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag event">Leadership</span>
-              <h3 class="p-title">Color Festival</h3>
-              <p class="p-desc">Organized a large-scale cultural celebration bringing together diverse communities. Showcased project management and stakeholder coordination.</p>
-            </div>
-          </div>
-          <div class="project-card glass tilt stagger">
-            <div class="p-content">
-              <span class="p-tag event">Capstone</span>
-              <h3 class="p-title">Upkey Career Platform</h3>
-              <p class="p-desc">End-to-end career development solution integrating multiple technologies and APIs, demonstrating full SDLC proficiency.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <!-- Full-width Tableau dashboards & embeds -->
-      <div class="container projects-detail">
-        <div class="project-full glass stagger">
-          <span class="p-tag data">Tableau Dashboard</span>
-          <h3 class="p-title">Missouri Agricultural Trends Dashboard</h3>
-          <p class="p-desc">Comprehensive data visualization analyzing multi-year agricultural production trends across Missouri.</p>
-          <div class="tableauPlaceholder" id="viz1715607817211">
-            <noscript><a href="#"><img alt="Dashboard 1" src="https://public.tableau.com/static/images/Cr/CropsinMOoveryears/Dashboard1/1_rss.png" style="border: none" /></a></noscript>
-            <object class="tableauViz" style="display: none">
-              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
-              <param name="embed_code_version" value="3" />
-              <param name="site_root" value="" />
-              <param name="name" value="CropsinMOoveryears/Dashboard1" />
-              <param name="tabs" value="no" />
-              <param name="toolbar" value="yes" />
-              <param name="static_image" value="https://public.tableau.com/static/images/Cr/CropsinMOoveryears/Dashboard1/1.png" />
-              <param name="animate_transition" value="yes" />
-              <param name="display_static_image" value="yes" />
-              <param name="display_spinner" value="yes" />
-              <param name="display_overlay" value="yes" />
-              <param name="display_count" value="yes" />
-              <param name="language" value="en-US" />
-              <param name="filter" value="publish=yes" />
-            </object>
+      <section class="band deep" id="experience" aria-labelledby="exp-title">
+        <div class="wrap">
+          <h2 id="exp-title">Experience</h2>
+          <div class="jobs">
+          <div class="rail" aria-hidden="true"><i></i></div>
+          <article class="job">
+            <div><h3>Web Application Developer II</h3><p>UGA Finance, Kansas City, MO</p><p>Jan 2024 – Present</p></div>
+            <ul>
+              <li>Developed and maintained web applications using modern frameworks and technologies</li>
+              <li>Collaborated with cross-functional teams to define, design, and ship new features</li>
+              <li>Ensured the performance, quality, and responsiveness of applications</li>
+              <li>Participated in code reviews and provided constructive feedback to peers</li>
+              <li>Stayed up to date with emerging trends and technologies in web development</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div><h3>Graduate Research Assistant</h3><p>Park University, Parkville, MO</p><p>June 2023 – July 2025</p></div>
+            <ul>
+              <li>Pioneered strategic initiatives in residential life, shaping onboarding and RA training programs</li>
+              <li>Oversaw a team of 14 Residence Assistants and 12 front desk assistants, and guided the Hall Council</li>
+              <li>Managed safety protocols and emergency response during on-call rotations for 2 dorms housing 400 students</li>
+              <li>Managed a Residence Life department budget of $10,000–$15,000</li>
+              <li>Developed and implemented a comprehensive residential life reporting model</li>
+              <li>Served as student lead in the Workday implementation</li>
+              <li>Facilitated data migration of 500+ faculty credentials and records from CX to Workday</li>
+              <li>Audited syllabi and textbooks for 1,245 courses</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div><h3>Web Application Developer I</h3><p>UGA Finance, Kansas City, MO</p><p>May 2022 – Dec 2024</p></div>
+            <ul>
+              <li>Designed features for a high-traffic web app with 450,000 monthly visits</li>
+              <li>Revamped the consumer payment portal to support various payment plans, aiming to boost revenue</li>
+              <li>Connected RESTful APIs with vendors to pull credit reports, verify identification and sign contracts</li>
+              <li>Built email and phone verification, email payment receipts, and consumer fraud verification</li>
+              <li>Cut background search from a 20-minute manual process to 50 seconds</li>
+              <li>Built the API and user interface for product and service returns and refunds</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div><h3>Associate Business Analyst</h3><p>UGA Finance, Kansas City, MO</p><p>May 2022 – May 2023</p></div>
+            <ul>
+              <li>Automated SMS and call campaigns for a call center with 50+ agents and engineered speech analysis pipelines</li>
+              <li>Streamlined inbound and outbound call routing for a newly established offshore call center</li>
+              <li>Documented the credit origination process using flowcharts, business process diagrams, and swimlane diagrams</li>
+              <li>Performed detailed unit testing and documented test cases for system validation</li>
+            </ul>
+          </article>
           </div>
         </div>
-        <div class="project-full glass stagger">
-          <span class="p-tag data">Tableau Dashboard</span>
-          <h3 class="p-title">Washington Education Analytics Dashboard</h3>
-          <p class="p-desc">Enrollment trends across public and private educational institutions in Washington State.</p>
-          <div class="tableauPlaceholder" id="viz1715608141020">
-            <noscript><a href="#"><img alt="Dashboard 1" src="https://public.tableau.com/static/images/Wa/WashingtonStateEnrollmentDashboard/Dashboard1/1_rss.png" style="border: none" /></a></noscript>
-            <object class="tableauViz" style="display: none">
-              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
-              <param name="embed_code_version" value="3" />
-              <param name="site_root" value="" />
-              <param name="name" value="WashingtonStateEnrollmentDashboard/Dashboard1" />
-              <param name="tabs" value="no" />
-              <param name="toolbar" value="yes" />
-              <param name="static_image" value="https://public.tableau.com/static/images/Wa/WashingtonStateEnrollmentDashboard/Dashboard1/1.png" />
-              <param name="animate_transition" value="yes" />
-              <param name="display_static_image" value="yes" />
-              <param name="display_spinner" value="yes" />
-              <param name="display_overlay" value="yes" />
-              <param name="display_count" value="yes" />
-              <param name="language" value="en-US" />
-            </object>
-          </div>
-        </div>
-        <div class="project-full glass stagger">
-          <span class="p-tag data">Tableau Dashboard</span>
-          <h3 class="p-title">Oregon Library Usage Analytics</h3>
-          <p class="p-desc">Library engagement analytics across Oregon analyzing visitor patterns and community impact.</p>
-          <div class="tableauPlaceholder" id="viz1715608425367">
-            <noscript><a href="#"><img alt="Combined Dashboard" src="https://public.tableau.com/static/images/Ma/ManojFinalprojectDashboard2/CombinedDashboard/1_rss.png" style="border: none" /></a></noscript>
-            <object class="tableauViz" style="display: none">
-              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
-              <param name="embed_code_version" value="3" />
-              <param name="site_root" value="" />
-              <param name="name" value="ManojFinalprojectDashboard2/CombinedDashboard" />
-              <param name="tabs" value="no" />
-              <param name="toolbar" value="yes" />
-              <param name="static_image" value="https://public.tableau.com/static/images/Ma/ManojFinalprojectDashboard2/CombinedDashboard/1.png" />
-              <param name="animate_transition" value="yes" />
-              <param name="display_static_image" value="yes" />
-              <param name="display_spinner" value="yes" />
-              <param name="display_overlay" value="yes" />
-              <param name="display_count" value="yes" />
-              <param name="language" value="en-US" />
-            </object>
-          </div>
-        </div>
-        <div class="project-full glass stagger">
-          <span class="p-tag event">LinkedIn Embed</span>
-          <h3 class="p-title">Color Festival - Community Event Leadership</h3>
-          <p class="p-desc">Successfully organized a large-scale cultural celebration bringing together diverse communities.</p>
-          <div class="project-embed-container">
-            <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:6916231823823925248?compact=1" class="project-embed" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
-          </div>
-        </div>
-        <div class="project-full glass stagger">
-          <span class="p-tag event">LinkedIn Embed</span>
-          <h3 class="p-title">Upkey Career Development Platform</h3>
-          <p class="p-desc">Capstone project integrating multiple technologies and APIs demonstrating full SDLC proficiency.</p>
-          <div class="project-embed-container">
-            <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:6771146763236728832?compact=1" class="project-embed" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Skills</div>
-          <h2>Technical Toolkit</h2>
-          <p>Technologies and tools I work with daily.</p>
-        </div>
-        <div class="skills-orbit-container reveal">
-          <div class="skills-rings-visual">
-            <div class="orbit-ring r1"></div>
-            <div class="orbit-ring r2"></div>
-            <div class="orbit-ring r3"></div>
-            <!-- Nodes positioned via JS -->
-            <div class="skills-center-label">
-              <div class="num">11</div>
-              <span>Core Skills</span>
+      <section class="band" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="about">
+            <img src="assets/img/portrait.webp" width="1000" height="1250" alt="Portrait of Manoj Khatiwada" loading="lazy">
+            <div>
+              <h2 id="about-title">Half developer, half analyst</h2>
+              <p>As a full-stack developer with a strong foundation in business analytics, I bridge the gap between technical innovation and business objectives. My journey combines rigorous academic training in Information Systems with hands-on experience building production applications that serve hundreds of thousands of users.</p>
+              <p>I thrive where data meets design, creating solutions that are technically sound and aligned with what the organization needs. From optimizing payment portals to engineering speech analysis pipelines for call centers, I focus on measurable impact.</p>
+              <p>What drives me is turning complex requirements into elegant, scalable solutions, whether that's speeding up a slow process or visualizing agricultural data to uncover meaningful trends.</p>
             </div>
           </div>
-          <div class="skills-list" id="skillsList"></div>
+          <div class="two">
+            <section aria-labelledby="edu-title">
+              <h2 id="edu-title">Education</h2>
+              <h3>M.S. Information Systems &amp; Business Analytics</h3>
+              <p>Park University, Parkville, MO, 2023 – 2025</p>
+              <ul>
+                <li>Web &amp; Marketing Analytics</li>
+                <li>Data Analytics for Business Analytics</li>
+                <li>System Analysis and Design</li>
+                <li>Survey of Predictive Analytical Techniques</li>
+                <li>Applied Data Mining Analysis of Big Data</li>
+                <li>Data Visualization</li>
+              </ul>
+              <h3>B.S. Business Administration Management</h3>
+              <p>Park University, Parkville, MO, 2018 – 2022</p>
+              <ul>
+                <li>Minor in Human Resources Management</li>
+                <li>Certificate in Project Management</li>
+                <li>Certificate in Entrepreneurship</li>
+              </ul>
+            </section>
+            <section aria-labelledby="skills-title">
+              <h2 id="skills-title">Skills</h2>
+              <dl class="skills">
+                <div><dt>Front end</dt><dd>Angular, TypeScript, JavaScript, HTML, CSS</dd></div>
+                <div><dt>Back end</dt><dd>Java, C#, Python</dd></div>
+                <div><dt>Data</dt><dd>SQL, R, Excel, Tableau</dd></div>
+              </dl>
+            </section>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== AWARDS ===== -->
-    <section id="awards">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Recognition</div>
-          <h2>Awards &amp; Honors</h2>
+      <section class="band work" id="awards" aria-labelledby="awards-title">
+        <div class="wrap">
+          <h2 id="awards-title">Awards and honors</h2>
+          <ul class="awards">
+            <li>
+              <time datetime="2024-05">May 2024</time>
+              <div><h3>20th Annual Gala AACC Scholarship Recipient</h3><p>The Asian American Chamber of Commerce of Kansas City</p></div>
+              <p>Recognizes academic achievements from students in the Kansas City metropolitan area. <a href="https://www.asianchamberkc.com/gala/2024-gala">Details<span hidden> about 20th Annual Gala AACC Scholarship Recipient</span></a></p>
+            </li>
+            <li>
+              <time datetime="2023-05">May 2023</time>
+              <div><h3>International Student Ambassador</h3><p>Park University</p></div>
+              <p>Represented Park University to prospective international students in the admission process. <a href="https://www.park.edu/admissions/international-student-admissions/office-international-students/international-student-ambassadors/">Details<span hidden> about International Student Ambassador</span></a></p>
+            </li>
+            <li>
+              <time datetime="2022-04">April 2022</time>
+              <div><h3>Louisa Davidson Hinde / Carolyn Hinde Zarkaryan Memorial Award</h3><p>Park University, Parkville, MO</p></div>
+              <p>Given to those who best represent the spirit of Park University by promoting quality of excellence. <a href="https://www.park.edu/news/honors-convocation-2022/">Details<span hidden> about Louisa Davidson Hinde / Carolyn Hinde Zarkaryan Memorial Award</span></a></p>
+            </li>
+            <li>
+              <time datetime="2021-04">April 2021</time>
+              <div><h3>Outstanding Class Member Award, Non-Graduating Senior</h3><p>Park University, Parkville, MO</p></div>
+              <p>Honors two Parkville Campus non-graduating seniors who best represent their class. <a href="https://www.park.edu/news/honors-convocation-2022/">Details<span hidden> about Outstanding Class Member Award, Non-Graduating Senior</span></a></p>
+            </li>
+          </ul>
+          <div class="quotes" id="testimonials">
+            <figure>
+              <blockquote>“For Manoj, the dedication and hard work from day one helped us to have a smooth transition from summer into the busy Fall move-in season. Within Residential Life, Manoj is directly responsible for the supervision of 7 Resident Assistants and indirectly responsible for the co-supervision another 6 RAs. Additionally, he is responsible for supporting and guiding 5 Front Desk Assistants and supervising our Community Assistants.”</blockquote>
+              <figcaption><img src="assets/img/testimonials/reslife.webp" width="160" height="160" alt="" loading="lazy"><span><b>Sean Dillon</b>Director of Residential Life, Park University</span></figcaption>
+            </figure>
+            <figure>
+              <blockquote>“Manoj has worked tirelessly as a student volunteer in KPKR Radio Station, assisting with operations, event planning and community outreach. His dedication and proactive approach have made a significant impact on the station's growth. I highly recommend him for his work ethic and commitment to excellence.”</blockquote>
+              <figcaption><img src="assets/img/testimonials/radio.webp" width="160" height="160" alt="" loading="lazy"><span><b>Kyle Burns</b>Director of Student Life, Park University</span></figcaption>
+            </figure>
+          </div>
         </div>
-        <div class="awards-grid">
-          <div class="award-card glass tilt stagger">
-            <div class="award-icon">&#127942;</div>
-            <h3 class="award-title">20th Annual Gala AACC Scholarship Recipient</h3>
-            <div class="award-date">May 2024</div>
-            <div class="award-org">The Asian American Chamber of Commerce of Kansas City</div>
-            <p class="award-desc">Recognizes academic achievements from students in the Kansas City metropolitan area. <a href="https://www.asianchamberkc.com/gala/2024-gala" target="_blank" style="color:var(--accent)">Details</a></p>
-          </div>
-          <div class="award-card glass tilt stagger">
-            <div class="award-icon">&#127760;</div>
-            <h3 class="award-title">International Student Ambassador</h3>
-            <div class="award-date">May 2023</div>
-            <div class="award-org">Park University</div>
-            <p class="award-desc">Represented Park University to prospective international students in the college admission process. <a href="https://www.park.edu/admissions/international-student-admissions/office-international-students/international-student-ambassadors/" target="_blank" style="color:var(--accent)">Details</a></p>
-          </div>
-          <div class="award-card glass tilt stagger">
-            <div class="award-icon">&#11088;</div>
-            <h3 class="award-title">Louisa Davidson Hinde / Carolyn Hinde Zarkaryan Memorial Award</h3>
-            <div class="award-date">April 2022</div>
-            <div class="award-org">Park University, Parkville, MO</div>
-            <p class="award-desc">Given to those who best represent the spirit of Park University by promoting quality of excellence. <a href="https://www.park.edu/news/honors-convocation-2022/" target="_blank" style="color:var(--accent)">Details</a></p>
-          </div>
-          <div class="award-card glass tilt stagger">
-            <div class="award-icon">&#127941;</div>
-            <h3 class="award-title">Outstanding Class Member Award - Non-Graduating Senior</h3>
-            <div class="award-date">April 2021</div>
-            <div class="award-org">Park University, Parkville, MO</div>
-            <p class="award-desc">Honors two Parkville Campus Non-Graduating Seniors who best represent their class. <a href="https://www.park.edu/news/honors-convocation-2022/" target="_blank" style="color:var(--accent)">Details</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- ===== TESTIMONIALS ===== -->
-    <section id="testimonials">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="label">Testimonials</div>
-          <h2>What People Say</h2>
+    <footer class="band contact" id="contact">
+      <div class="wrap">
+        <h2>Let's build something</h2>
+        <p>I'm always open to discussing new opportunities, collaborations, and ideas.</p>
+        <div class="actions"><a class="button" href="https://calendly.com/1586602">Schedule a call</a></div>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/manoj-khatiwada">LinkedIn</a>
+          <a href="https://github.com/manojkhatiwada">GitHub</a>
+          <a href="https://medium.com/@manoj.khatiwada.019">Medium</a>
+          <a href="https://www.hackerrank.com/manojkhatiwada">HackerRank</a>
+          <a href="https://twitter.com/reckless_mk">X (Twitter)</a>
+          <small>© 2026 Manoj Khatiwada</small>
         </div>
-        <div class="testimonials-grid">
-          <div class="test-card glass tilt stagger">
-            <div class="quote-icon"><i class="bx bxs-quote-alt-left"></i></div>
-            <p class="test-text">
-              For Manoj, the dedication and hard work from day one helped us to
-              have a smooth transition from summer into the busy Fall move-in
-              season. Within Residential Life, Manoj is directly responsible for
-              the supervision of 7 Resident Assistants and indirectly responsible
-              for the co-supervision another 6 RAs. Additionally, he is
-              responsible for supporting and guiding 5 Front Desk Assistants and
-              supervising our Community Assistants.
-            </p>
-            <div class="test-author">
-              <img src="assets/img/testimonials/testimonials-reslife.jpg" alt="Sean" class="test-img" />
-              <div>
-                <div class="author-name">Sean Dillon</div>
-                <div class="author-role">Director of Residential Life, Park University</div>
-              </div>
-            </div>
-          </div>
-          <div class="test-card glass tilt stagger">
-            <div class="quote-icon"><i class="bx bxs-quote-alt-left"></i></div>
-            <p class="test-text">
-              Manoj has worked tirelessly as a student volunteer in KPKR Radio
-              Station, assisting with operations, event planning and community
-              outreach. His dedication and proactive approach have made a
-              significant impact on the station's growth. I highly recommend him
-              for his work ethic and commitment to excellence.
-            </p>
-            <div class="test-author">
-              <img src="assets/img/testimonials/testimonials-radio.jpg" alt="Kyle" class="test-img" />
-              <div>
-                <div class="author-name">Kyle Burns</div>
-                <div class="author-role">Director of Student Life, Park University</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Keyboard shortcuts bar -->
-    <div class="kbd-bar" id="kbdBar">
-      <div class="kbd-hint"><span class="kbd">Ctrl</span>+<span class="kbd">K</span> Search</div>
-      <div class="kbd-hint"><span class="kbd">T</span> Theme</div>
-      <div class="kbd-hint"><span class="kbd">G</span> GitHub</div>
-      <div class="kbd-hint"><span class="kbd">&uarr;</span> Top</div>
-    </div>
-
-    <!-- ===== FOOTER ===== -->
-    <footer>
-      <div class="container">
-        <h3>Let's Build Something Amazing</h3>
-        <p>Always open to discussing new opportunities, collaborations, and innovative ideas.</p>
-        <div class="social-links" style="justify-content: center; margin-bottom: 2rem;">
-          <a href="https://twitter.com/reckless_mk" target="_blank" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
-          <a href="https://www.linkedin.com/in/manoj-khatiwada" target="_blank" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/manojkhatiwada" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-          <a href="https://www.hackerrank.com/manojkhatiwada" target="_blank" aria-label="HackerRank"><i class="bi bi-code-slash"></i></a>
-        </div>
-        <p style="font-size:0.8rem;color:var(--text-dim);">&copy; 2025 Manoj Khatiwada. All rights reserved.</p>
       </div>
     </footer>
 
-    <button id="scrollToTop" aria-label="Scroll to top"><i class="bi bi-arrow-up"></i></button>
-
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Calendly -->
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-
-    <!-- Tableau -->
-    <script>
-    document.addEventListener("DOMContentLoaded", function(){
-      [
-        {id:"viz1715607817211", mW:"420px", xW:"650px", mH:"587px", xH:"887px", fH:"777px"},
-        {id:"viz1715608141020", mW:"1709px", xW:"1809px", mH:"1136px", xH:"1236px", fH:"1377px"},
-        {id:"viz1715608425367", mW:null, xW:null, mH:null, xH:null, fH:"3277px"}
-      ].forEach(function(c){
-        var el=document.getElementById(c.id); if(!el) return;
-        var v=el.getElementsByTagName("object")[0]; if(!v) return;
-        if(el.offsetWidth>500){ if(c.mW){v.style.minWidth=c.mW;v.style.maxWidth=c.xW;} v.style.width="100%"; if(c.mH){v.style.minHeight=c.mH;v.style.maxHeight=c.xH;} v.style.height=el.offsetWidth*0.75+"px"; }
-        else { v.style.width="100%"; v.style.height=c.fH; }
-        var s=document.createElement("script"); s.src="https://public.tableau.com/javascripts/api/viz_v1.js"; v.parentNode.insertBefore(s,v);
-      });
-    });
-    </script>
-
-    <script>
-    (function(){
-      "use strict";
-
-      /* ===== CUSTOM CURSOR ===== */
-      var dot=document.getElementById("cursorDot"), ring=document.getElementById("cursorRing");
-      var mx=0,my=0,rx=0,ry=0;
-      document.addEventListener("mousemove",function(e){ mx=e.clientX; my=e.clientY; dot.style.left=mx-4+"px"; dot.style.top=my-4+"px"; });
-      function animateRing(){ rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15; ring.style.left=rx-20+"px"; ring.style.top=ry-20+"px"; requestAnimationFrame(animateRing); }
-      animateRing();
-      document.querySelectorAll("a, button, .btn, .glass").forEach(function(el){
-        el.addEventListener("mouseenter",function(){ ring.classList.add("hovering"); });
-        el.addEventListener("mouseleave",function(){ ring.classList.remove("hovering"); });
-      });
-
-      /* ===== THREE.JS — HERO GLOBE ===== */
-      var scene,camera,renderer,globeMesh,particles;
-      function initGlobe(){
-        var container=document.getElementById("heroGlobe"); if(!container) return;
-        scene=new THREE.Scene();
-        camera=new THREE.PerspectiveCamera(60,container.clientWidth/container.clientHeight,0.1,2000);
-        camera.position.z=300;
-        renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-        renderer.setSize(container.clientWidth,container.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-        renderer.setClearColor(0x000000,0);
-        container.appendChild(renderer.domElement);
-
-        // Wireframe globe
-        var sphereGeo=new THREE.IcosahedronGeometry(120,4);
-        var wireMat=new THREE.MeshBasicMaterial({color:0x6c63ff,wireframe:true,transparent:true,opacity:0.12});
-        globeMesh=new THREE.Mesh(sphereGeo,wireMat);
-        scene.add(globeMesh);
-
-        // Dots on globe surface
-        var dotGeo=new THREE.BufferGeometry();
-        var count=3000, positions=new Float32Array(count*3), colors=new Float32Array(count*3);
-        var palette=[new THREE.Color(0x6c63ff),new THREE.Color(0x00d4aa),new THREE.Color(0xff6b9d)];
-        for(var i=0;i<count;i++){
-          var phi=Math.acos(1-2*(i+0.5)/count);
-          var theta=Math.PI*(1+Math.sqrt(5))*i;
-          var r=122;
-          positions[i*3]=r*Math.sin(phi)*Math.cos(theta);
-          positions[i*3+1]=r*Math.sin(phi)*Math.sin(theta);
-          positions[i*3+2]=r*Math.cos(phi);
-          var c=palette[Math.floor(Math.random()*palette.length)];
-          colors[i*3]=c.r; colors[i*3+1]=c.g; colors[i*3+2]=c.b;
-        }
-        dotGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
-        dotGeo.setAttribute("color",new THREE.BufferAttribute(colors,3));
-        var dotMat=new THREE.PointsMaterial({size:2,vertexColors:true,transparent:true,opacity:0.7,blending:THREE.AdditiveBlending,depthWrite:false});
-        particles=new THREE.Points(dotGeo,dotMat);
-        scene.add(particles);
-
-        // Ambient ring
-        var ringGeo=new THREE.TorusGeometry(150,0.5,16,100);
-        var ringMat=new THREE.MeshBasicMaterial({color:0x6c63ff,transparent:true,opacity:0.15});
-        var ringMesh=new THREE.Mesh(ringGeo,ringMat);
-        ringMesh.rotation.x=Math.PI/2.5;
-        scene.add(ringMesh);
-
-        // Second ring
-        var ring2=new THREE.Mesh(new THREE.TorusGeometry(170,0.3,16,100),new THREE.MeshBasicMaterial({color:0x00d4aa,transparent:true,opacity:0.08}));
-        ring2.rotation.x=Math.PI/3; ring2.rotation.y=Math.PI/4;
-        scene.add(ring2);
-
-        window.addEventListener("resize",function(){
-          camera.aspect=container.clientWidth/container.clientHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(container.clientWidth,container.clientHeight);
-        });
-      }
-
-      /* --- Background particles --- */
-      var bgScene,bgCamera,bgRenderer,bgParticles;
-      function initBgParticles(){
-        var container=document.getElementById("scene-container");
-        bgScene=new THREE.Scene();
-        bgCamera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,2000);
-        bgCamera.position.z=500;
-        bgRenderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-        bgRenderer.setSize(window.innerWidth,window.innerHeight);
-        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-        bgRenderer.setClearColor(0x000000,0);
-        container.appendChild(bgRenderer.domElement);
-
-        var count=3000,positions=new Float32Array(count*3),colors=new Float32Array(count*3);
-        var palette=[new THREE.Color(0x6c63ff),new THREE.Color(0x00d4aa),new THREE.Color(0xff6b9d),new THREE.Color(0xffffff)];
-        for(var i=0;i<count;i++){
-          positions[i*3]=(Math.random()-0.5)*2000;
-          positions[i*3+1]=(Math.random()-0.5)*2000;
-          positions[i*3+2]=(Math.random()-0.5)*2000;
-          var c=palette[Math.floor(Math.random()*palette.length)];
-          colors[i*3]=c.r; colors[i*3+1]=c.g; colors[i*3+2]=c.b;
-        }
-        var geo=new THREE.BufferGeometry();
-        geo.setAttribute("position",new THREE.BufferAttribute(positions,3));
-        geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
-        var tex=createPTex();
-        bgParticles=new THREE.Points(geo,new THREE.PointsMaterial({size:2,map:tex,transparent:true,depthWrite:false,vertexColors:true,blending:THREE.AdditiveBlending,opacity:0.5}));
-        bgScene.add(bgParticles);
-        window.addEventListener("resize",function(){
-          bgCamera.aspect=window.innerWidth/window.innerHeight;
-          bgCamera.updateProjectionMatrix();
-          bgRenderer.setSize(window.innerWidth,window.innerHeight);
-        });
-      }
-      function createPTex(){
-        var c=document.createElement("canvas"); c.width=64; c.height=64;
-        var ctx=c.getContext("2d");
-        var g=ctx.createRadialGradient(32,32,0,32,32,32);
-        g.addColorStop(0,"rgba(255,255,255,1)");
-        g.addColorStop(0.3,"rgba(255,255,255,0.5)");
-        g.addColorStop(1,"rgba(255,255,255,0)");
-        ctx.fillStyle=g; ctx.fillRect(0,0,64,64);
-        var t=new THREE.Texture(c); t.needsUpdate=true; return t;
-      }
-
-      var clock=new THREE.Clock();
-      function animate(){
-        requestAnimationFrame(animate);
-        var t=clock.getElapsedTime();
-        if(globeMesh){ globeMesh.rotation.y+=0.003; particles.rotation.y+=0.003; }
-        if(bgParticles){ bgParticles.rotation.y+=0.0002; bgParticles.rotation.x+=0.0001; }
-        if(renderer) renderer.render(scene,camera);
-        if(bgRenderer) bgRenderer.render(bgScene,bgCamera);
-      }
-
-      /* ===== SKILLS ===== */
-      var skillsData=[
-        {name:"Java",pct:80},{name:"Angular",pct:75},{name:"TypeScript",pct:75},
-        {name:"HTML",pct:90},{name:"CSS",pct:85},{name:"JavaScript",pct:85},
-        {name:"SQL",pct:75},{name:"Python",pct:70},{name:"C#",pct:55},
-        {name:"R",pct:50},{name:"Excel",pct:70}
-      ];
-      function renderSkills(){
-        var list=document.getElementById("skillsList"); if(!list) return;
-        skillsData.forEach(function(s){
-          var row=document.createElement("div"); row.className="skill-row";
-          row.innerHTML='<span class="skill-name">'+s.name+'</span><div class="skill-bar-wrap"><div class="skill-bar-fill" data-width="'+s.pct+'"></div></div><span class="skill-pct">'+s.pct+'%</span>';
-          list.appendChild(row);
-        });
-
-        // Orbit nodes
-        var visual=document.querySelector(".skills-rings-visual"); if(!visual) return;
-        var rings=[{r:100,items:["Java","Angular","TS"]},{r:140,items:["HTML","CSS","JS","SQL"]},{r:160,items:["Python","C#","R","Excel"]}];
-        rings.forEach(function(ring,ri){
-          ring.items.forEach(function(label,i){
-            var angle=(2*Math.PI/ring.items.length)*i - Math.PI/2;
-            var x=160+ring.r*Math.cos(angle)-22;
-            var y=160+ring.r*Math.sin(angle)-22;
-            var node=document.createElement("div");
-            node.className="orbit-node";
-            node.textContent=label;
-            node.style.left=x+"px"; node.style.top=y+"px";
-            visual.appendChild(node);
-          });
-        });
-      }
-
-      /* ===== ANIMATED COUNTERS ===== */
-      function animateCounters(){
-        var counters=document.querySelectorAll(".stat-number[data-count]");
-        var obs=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(!e.isIntersecting) return;
-            var el=e.target, target=parseInt(el.dataset.count), duration=2000, start=0;
-            var suffix=target>=1000?"+":"";
-            var displayTarget=target>=10000?(target/1000):target;
-            var displaySuffix=target>=10000?"K+":suffix;
-            var step=function(ts){
-              if(!start) start=ts;
-              var progress=Math.min((ts-start)/duration,1);
-              var eased=1-Math.pow(1-progress,3);
-              var current=Math.floor(eased*displayTarget);
-              el.textContent=current+displaySuffix;
-              if(progress<1) requestAnimationFrame(step);
-            };
-            requestAnimationFrame(step);
-            obs.unobserve(el);
-          });
-        },{threshold:0.5});
-        counters.forEach(function(c){ obs.observe(c); });
-      }
-
-      /* ===== REVEAL & STAGGER ===== */
-      function setupObservers(){
-        var revealObs=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("visible"); });
-        },{threshold:0.1,rootMargin:"0px 0px -40px 0px"});
-        document.querySelectorAll(".reveal").forEach(function(el){ revealObs.observe(el); });
-
-        var staggerObs=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(e.isIntersecting){
-              var siblings=e.target.parentElement.children;
-              var idx=Array.from(siblings).indexOf(e.target);
-              setTimeout(function(){ e.target.classList.add("visible"); },idx*100);
-            }
-          });
-        },{threshold:0.05,rootMargin:"0px 0px -20px 0px"});
-        document.querySelectorAll(".stagger").forEach(function(el){ staggerObs.observe(el); });
-
-        // Skill bars
-        var skillObs=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(e.isIntersecting){
-              e.target.querySelectorAll(".skill-bar-fill").forEach(function(bar){
-                bar.style.width=bar.dataset.width+"%";
-              });
-            }
-          });
-        },{threshold:0.2});
-        var skillsSection=document.getElementById("skills");
-        if(skillsSection) skillObs.observe(skillsSection);
-      }
-
-      /* ===== 3D TILT ===== */
-      function setupTilt(){
-        document.querySelectorAll(".tilt").forEach(function(card){
-          card.addEventListener("mousemove",function(e){
-            var rect=card.getBoundingClientRect();
-            var x=e.clientX-rect.left, y=e.clientY-rect.top;
-            var rotX=((y-rect.height/2)/rect.height)*-8;
-            var rotY=((x-rect.width/2)/rect.width)*8;
-            card.style.transform="perspective(1000px) rotateX("+rotX+"deg) rotateY("+rotY+"deg) translateY(-4px)";
-          });
-          card.addEventListener("mouseleave",function(){ card.style.transform="perspective(1000px) rotateX(0) rotateY(0) translateY(0)"; });
-        });
-      }
-
-      /* ===== NAV ===== */
-      function setupNav(){
-        var nav=document.querySelector("nav"), toggle=document.getElementById("navToggle"), menu=document.getElementById("navMenu");
-        window.addEventListener("scroll",function(){ nav.classList.toggle("scrolled",window.pageYOffset>80); });
-        toggle.addEventListener("click",function(){ menu.classList.toggle("active"); });
-        document.querySelectorAll('.nav-menu a[href^="#"]').forEach(function(a){ a.addEventListener("click",function(){ menu.classList.remove("active"); }); });
-      }
-
-      /* ===== SCROLL PROGRESS ===== */
-      function setupScroll(){
-        var bar=document.getElementById("scroll-progress");
-        window.addEventListener("scroll",function(){
-          var s=window.pageYOffset, h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-          bar.style.width=(s/h*100)+"%";
-        });
-      }
-
-      /* ===== FAB ===== */
-      function setupFab(){
-        var fab=document.getElementById("scrollToTop");
-        window.addEventListener("scroll",function(){ fab.classList.toggle("visible",window.pageYOffset>500); });
-        fab.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
-      }
-
-      /* ===== TYPING ANIMATION ===== */
-      function setupTyping(){
-        var el=document.getElementById("typingText"); if(!el) return;
-        var phrases=["Full-Stack Developer","Business Analyst","Product Thinker","Data Engineer","Angular + Java","Python & SQL","Building scalable apps","Turning data into insights"];
-        var pi=0, ci=0, deleting=false, delay=100;
-        function tick(){
-          var current=phrases[pi];
-          if(!deleting){
-            el.textContent=current.substring(0,ci+1);
-            ci++;
-            if(ci===current.length){ deleting=true; delay=2000; }
-            else { delay=80+Math.random()*40; }
-          } else {
-            el.textContent=current.substring(0,ci-1);
-            ci--;
-            if(ci===0){ deleting=false; pi=(pi+1)%phrases.length; delay=400; }
-            else { delay=40; }
-          }
-          setTimeout(tick,delay);
-        }
-        tick();
-      }
-
-      /* ===== THEME TOGGLE ===== */
-      function setupTheme(){
-        var btn=document.getElementById("themeToggle"); if(!btn) return;
-        var saved=localStorage.getItem("theme");
-        if(saved==="light") document.documentElement.classList.add("light");
-        btn.addEventListener("click",function(){
-          document.documentElement.classList.toggle("light");
-          localStorage.setItem("theme",document.documentElement.classList.contains("light")?"light":"dark");
-        });
-      }
-
-      /* ===== COMMAND PALETTE ===== */
-      function setupCommandPalette(){
-        var overlay=document.getElementById("cmdOverlay");
-        var input=document.getElementById("cmdInput");
-        var results=document.getElementById("cmdResults");
-        if(!overlay||!input||!results) return;
-
-        var items=[
-          {icon:"bi-house",title:"Home",desc:"Go to hero section",action:function(){scrollTo("#home");}},
-          {icon:"bi-person",title:"About",desc:"Learn about me",action:function(){scrollTo("#about");}},
-          {icon:"bi-mortarboard",title:"Education",desc:"Academic background",action:function(){scrollTo("#education");}},
-          {icon:"bi-briefcase",title:"Experience",desc:"Work history",action:function(){scrollTo("#experience");}},
-          {icon:"bi-code-square",title:"Projects",desc:"Featured work & demos",action:function(){scrollTo("#projects");}},
-          {icon:"bi-gear",title:"Skills",desc:"Tech stack & proficiency",action:function(){scrollTo("#skills");}},
-          {icon:"bi-trophy",title:"Awards",desc:"Recognition & honors",action:function(){scrollTo("#awards");}},
-          {icon:"bi-speedometer2",title:"Dashboard",desc:"Status metrics overview",action:function(){scrollTo("#dashboard");}},
-          {icon:"bi-github",title:"GitHub Profile",desc:"github.com/manojkhatiwada",action:function(){window.open("https://github.com/manojkhatiwada","_blank");}},
-          {icon:"bi-linkedin",title:"LinkedIn",desc:"Connect on LinkedIn",action:function(){window.open("https://www.linkedin.com/in/manoj-khatiwada","_blank");}},
-          {icon:"bi-calendar-event",title:"Schedule a Call",desc:"Book via Calendly",action:function(){Calendly.initPopupWidget({url:"https://calendly.com/1586602"});}},
-          {icon:"bi-controller",title:"Games",desc:"Play interactive games",action:function(){window.open("games.html","_blank");}},
-          {icon:"bi-globe2",title:"Earth Visualization",desc:"3D cosmos experience",action:function(){window.open("cosmos.html","_blank");}},
-          {icon:"bi-moon",title:"Toggle Theme",desc:"Switch dark/light mode",action:function(){document.getElementById("themeToggle").click();}},
-          {icon:"bi-arrow-up",title:"Scroll to Top",desc:"Back to the beginning",action:function(){window.scrollTo({top:0,behavior:"smooth"});}}
-        ];
-
-        var activeIdx=0;
-        function scrollTo(sel){ var el=document.querySelector(sel); if(el) el.scrollIntoView({behavior:"smooth"}); }
-
-        function render(filter){
-          var filtered=items;
-          if(filter){
-            var q=filter.toLowerCase();
-            filtered=items.filter(function(it){ return it.title.toLowerCase().indexOf(q)!==-1 || it.desc.toLowerCase().indexOf(q)!==-1; });
-          }
-          results.innerHTML="";
-          activeIdx=0;
-          filtered.forEach(function(it,i){
-            var div=document.createElement("div");
-            div.className="cmd-item"+(i===0?" active":"");
-            div.innerHTML='<div class="cmd-item-icon"><i class="bi '+it.icon+'"></i></div><div><div class="cmd-item-title">'+it.title+'</div><div class="cmd-item-desc">'+it.desc+'</div></div>';
-            div.addEventListener("click",function(){ close(); it.action(); });
-            div.addEventListener("mouseenter",function(){
-              results.querySelectorAll(".cmd-item").forEach(function(el){ el.classList.remove("active"); });
-              div.classList.add("active");
-              activeIdx=i;
-            });
-            results.appendChild(div);
-          });
-          return filtered;
-        }
-
-        function open(){
-          overlay.classList.add("open");
-          input.value="";
-          render("");
-          setTimeout(function(){ input.focus(); },50);
-        }
-        function close(){ overlay.classList.remove("open"); input.blur(); }
-
-        overlay.addEventListener("click",function(e){ if(e.target===overlay) close(); });
-        input.addEventListener("input",function(){ render(input.value); });
-
-        input.addEventListener("keydown",function(e){
-          var all=results.querySelectorAll(".cmd-item");
-          if(e.key==="ArrowDown"){ e.preventDefault(); activeIdx=Math.min(activeIdx+1,all.length-1); updateActive(all); }
-          else if(e.key==="ArrowUp"){ e.preventDefault(); activeIdx=Math.max(activeIdx-1,0); updateActive(all); }
-          else if(e.key==="Enter"){ e.preventDefault(); if(all[activeIdx]) all[activeIdx].click(); }
-          else if(e.key==="Escape"){ close(); }
-        });
-
-        function updateActive(all){
-          all.forEach(function(el,i){ el.classList.toggle("active",i===activeIdx); });
-          if(all[activeIdx]) all[activeIdx].scrollIntoView({block:"nearest"});
-        }
-
-        document.addEventListener("keydown",function(e){
-          if((e.ctrlKey||e.metaKey)&&e.key==="k"){ e.preventDefault(); if(overlay.classList.contains("open")) close(); else open(); }
-          if(e.key==="Escape"&&overlay.classList.contains("open")) close();
-        });
-
-        window._cmdPaletteOpen=open;
-      }
-
-      /* ===== HEATMAP ===== */
-      function setupHeatmap(){
-        var grid=document.getElementById("heatmapGrid"); if(!grid) return;
-        var seed=42;
-        function rand(){ seed=(seed*16807)%2147483647; return(seed-1)/2147483646; }
-        for(var w=0;w<52;w++){
-          for(var d=0;d<7;d++){
-            var cell=document.createElement("div");
-            cell.className="heatmap-cell";
-            var v=rand();
-            if(v>0.7) cell.classList.add("l1");
-            if(v>0.8) cell.classList.add("l2");
-            if(v>0.88) cell.classList.add("l3");
-            if(v>0.94) cell.classList.add("l4");
-            grid.appendChild(cell);
-          }
-        }
-      }
-
-      /* ===== SPARKLINES ===== */
-      function setupSparklines(){
-        var configs={
-          sparkUptime:[98,99,100,99,100,100,99,100,100,100,99,100,100,100,99,100],
-          sparkLatency:[45,42,38,50,44,40,42,36,48,42,39,41,44,40,38,42],
-          sparkDeploys:[3,5,2,7,4,6,3,8,5,4,6,7,3,5,4,6],
-          sparkCommits:[12,8,15,10,18,14,9,20,16,12,17,11,14,19,13,15]
-        };
-        Object.keys(configs).forEach(function(id){
-          var el=document.getElementById(id); if(!el) return;
-          var data=configs[id];
-          var max=Math.max.apply(null,data);
-          data.forEach(function(v){
-            var bar=document.createElement("div");
-            bar.className="spark-bar";
-            bar.style.height="0%";
-            el.appendChild(bar);
-            setTimeout(function(){ bar.style.height=Math.max(10,(v/max)*100)+"%"; },300);
-          });
-        });
-      }
-
-      /* ===== KEYBOARD SHORTCUTS ===== */
-      function setupKeyboardShortcuts(){
-        var bar=document.getElementById("kbdBar");
-        if(!bar) return;
-        setTimeout(function(){ bar.classList.add("visible"); },2000);
-
-        document.addEventListener("keydown",function(e){
-          if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA") return;
-          if(document.getElementById("cmdOverlay").classList.contains("open")) return;
-
-          if(e.key==="t"||e.key==="T"){
-            var toggle=document.getElementById("themeToggle");
-            if(toggle) toggle.click();
-          }
-          if(e.key==="g"||e.key==="G"){
-            window.open("https://github.com/manojkhatiwada","_blank");
-          }
-          if(e.key==="ArrowUp"&&!e.ctrlKey&&!e.metaKey){
-            window.scrollTo({top:0,behavior:"smooth"});
-          }
-        });
-      }
-
-      /* ===== INIT ===== */
-      function init(){
-        renderSkills();
-        initGlobe();
-        initBgParticles();
-        animate();
-        setupObservers();
-        animateCounters();
-        setupTilt();
-        setupNav();
-        setupScroll();
-        setupFab();
-        setupTyping();
-        setupTheme();
-        setupCommandPalette();
-        setupHeatmap();
-        setupSparklines();
-        setupKeyboardShortcuts();
-      }
-      if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
-      else init();
-    })();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/hero.js" defer></script>
   </body>
 </html>

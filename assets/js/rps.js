@@ -80,7 +80,7 @@
     try {
       const container = document.createElement('div');
       container.className = 'rps-confetti';
-      const colors = ['#ef4444','#f97316','#facc15','#10b981','#06b6d4','#3b82f6','#8b5cf6'];
+      const colors = ['#2962ff','#4c85ff','#8db4ff','#eaf1f8','#ffffff'];
       const count = 18;
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');

@@ -3,38 +3,44 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Games</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Games by Manoj Khatiwada</title>
+    <meta name="description" content="Browser games by Manoj Khatiwada: Snake and Rock Paper Scissors.">
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+    <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/games.css">
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
-    <a href="index.html" id="home-button">← Back to Portfolio</a>
-    <main class="games-container">
+    <header class="top">
+      <a class="brand" href="index.html">Manoj Khatiwada</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#awards">Awards</a>
+        <a href="games.html">Games</a>
+      </nav>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </header>
+    <main class="page">
       <h1>Games</h1>
-      <p class="lead">Click any game card below to play in a new tab</p>
-
-      <div class="tabs" role="tablist" aria-label="Game categories">
+      <p class="lead">Two small games that run right in the browser.</p>
+      <div class="tabs" role="group" aria-label="Filter games">
         <button class="tab active" data-filter="all">All</button>
         <button class="tab" data-filter="arcade">Arcade</button>
         <button class="tab" data-filter="casual">Casual</button>
       </div>
-
       <div class="games-grid">
-        <a class="game-card" href="snake.html" target="_blank" data-category="arcade">
-          <div class="thumb snake-thumb"></div>
-          <div class="meta"><h3>Snake</h3><p>Classic snake with multiple food types.</p></div>
-        </a>
-
-        <a class="game-card" href="rps.html" target="_blank" data-category="casual">
-          <div class="thumb rps-thumb"></div>
-          <div class="meta"><h3>Rock Paper Scissors</h3><p>Best-of-3 series with celebratory graphics.</p></div>
-        </a>
-
+        <a class="game-card" href="snake.html" data-category="arcade"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#151b2b" d="M0 0h400v320H0z"/><path d="M60 230h120v-110h110v60" fill="none" stroke="#4c85ff" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><circle cx="283" cy="182" r="4" fill="#0c0e12"/><circle cx="297" cy="182" r="4" fill="#0c0e12"/><rect x="274" y="236" width="32" height="32" rx="6" fill="#fff"/></svg><h2>Snake</h2><p>Classic snake with multiple food types.</p></a>
+        <a class="game-card" href="rps.html" data-category="casual"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#4c85ff" d="M0 0h400v320H0z"/><path d="M48 208c-8-50 26-86 66-82 38 4 56 42 46 82-18 18-92 20-112 0z" fill="#0c0e12"/><path d="m176 112 72-14 20 106-72 14z" fill="#fff"/><g fill="none" stroke="#0c0e12" stroke-width="12" stroke-linecap="round"><path d="m302 96 40 92M352 96l-40 92"/><circle cx="302" cy="208" r="18"/><circle cx="352" cy="208" r="18"/></g></svg><h2>Rock Paper Scissors</h2><p>You against the computer, with a running score.</p></a>
       </div>
-
-      <p class="note">Want a game added here? Add the HTML page to the repo and I’ll include it on this page.</p>
     </main>
-
+    <script src="assets/js/main.js"></script>
     <script src="assets/js/games.js"></script>
   </body>
 </html>
