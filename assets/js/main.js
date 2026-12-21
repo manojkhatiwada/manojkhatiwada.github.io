@@ -22,6 +22,9 @@
       const side = chart.querySelector('.lanes') ? 'scaleX' : 'scaleY';
       gsap.from(chart.querySelectorAll('i'), { [side]: 0, duration: 0.9, ease: 'power3.out', stagger: 0.025, scrollTrigger: { trigger: chart, start: 'top 75%', once: true } });
     });
-    gsap.from('.rail i', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.jobs', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+    document.querySelectorAll('.rail').forEach((rail) => {
+      gsap.from(rail.querySelector('i'), { scaleY: 0, ease: 'none', scrollTrigger: { trigger: rail.parentElement, start: 'top 60%', end: 'bottom 60%', scrub: true } });
+    });
+    gsap.from('.axis i', { scale: 0, duration: 0.5, ease: 'back.out(2)', stagger: 0.07, scrollTrigger: { trigger: '.axis', start: 'top 80%', once: true } });
   });
 })();

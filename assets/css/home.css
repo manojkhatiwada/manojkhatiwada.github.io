@@ -188,3 +188,50 @@ a:hover .go { text-decoration-thickness: 2px; }
   .live .result h2 { font-size: 30px; }
   .race, .live .result .race { gap: 12px; margin-top: 16px; }
 }
+
+/* Certificates */
+.certs-band { padding-top: 0; }
+.certs-band .lede { max-width: 640px; margin-top: 16px; color: var(--soft); }
+.cert-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; }
+.cert-sum div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cert-sum dt { color: var(--soft); font-size: 15px; }
+.cert-sum dd { margin: 0; font: 600 clamp(36px, 4.4vw, 60px)/1 var(--display); letter-spacing: -0.05em; }
+.span { margin: 56px 0 0; }
+.axis { position: relative; height: 88px; border-bottom: 1px solid var(--line); }
+.axis b { position: absolute; left: calc(var(--x) * 1%); bottom: -30px; padding-left: 6px; border-left: 1px solid var(--line); color: var(--soft); font: 500 13px/1 var(--mono); }
+.axis b::before { content: ""; position: absolute; left: -1px; bottom: 30px; height: 88px; border-left: 1px dashed #222934; }
+.axis i { position: absolute; left: calc(var(--x) * 1%); bottom: calc(12px + var(--l) * 20px); width: 14px; height: 14px; margin-left: -7px; border: 2px solid #4c85ff; border-radius: 50%; background: var(--panel); }
+.axis i.pro { width: 18px; height: 18px; margin-left: -9px; border-color: var(--accent); background: var(--accent); box-shadow: 0 0 18px rgba(41, 98, 255, 0.55); }
+.span figcaption { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px; color: var(--soft); font-size: 14px; }
+.span figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+.span .dot { flex: none; width: 12px; height: 12px; border: 2px solid #4c85ff; border-radius: 50%; }
+.span .dot.pro { background: var(--accent); border-color: var(--accent); }
+.cert-tl { position: relative; margin-top: 56px; padding-left: clamp(24px, 4vw, 56px); }
+.cert-list { margin: 0; padding: 0; list-style: none; }
+.cert { position: relative; display: grid; grid-template-columns: 2fr 7fr 3fr; gap: 8px 32px; align-items: start; padding-block: 26px; border-top: 1px solid var(--line); }
+.cert::before { content: ""; position: absolute; top: 31px; left: calc(-1 * clamp(24px, 4vw, 56px) - 6px); width: 10px; height: 10px; border: 2px solid #4c85ff; border-radius: 50%; background: var(--panel); }
+.cert.pro::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 14px rgba(41, 98, 255, 0.6); }
+.cert time { color: var(--soft); font: 500 15px/1.9 var(--mono); }
+.cert h3 { font-size: 21px; line-height: 1.25; }
+.cert p { color: var(--soft); }
+.cert .kind { margin-bottom: 6px; color: var(--link); font: 500 13px/1.4 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; }
+.cert h3 + p { margin-top: 4px; }
+.cert.pro h3 { font-size: 26px; }
+.cert > a { justify-self: end; padding: 8px 14px; border: 1px solid var(--line); border-radius: 4px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.cert > a::after { content: " ↗"; }
+.cert > a:hover { border-color: var(--link); color: var(--link); }
+.cert details { margin-top: 14px; }
+.cert summary { width: fit-content; padding: 6px 0; color: var(--ink); font-size: 15px; cursor: pointer; }
+.cert summary:hover { color: var(--link); }
+.cert details ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin-top: 8px; padding-left: 1.1em; color: var(--soft); font-size: 15px; }
+.cert details li::marker { color: var(--link); }
+@media (max-width: 760px) {
+  .cert-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cert { grid-template-columns: minmax(0, 1fr); }
+  .cert > a { justify-self: start; }
+  .cert details ul { grid-template-columns: minmax(0, 1fr); }
+  .axis b { font-size: 11px; padding-left: 3px; }
+  .axis b:nth-of-type(even) { color: transparent; }
+  .axis i { width: 10px; height: 10px; margin-left: -5px; bottom: calc(10px + var(--l) * 16px); }
+  .axis i.pro { width: 13px; height: 13px; margin-left: -6.5px; }
+}
