@@ -229,6 +229,10 @@ a:hover .go { text-decoration-thickness: 2px; }
 .cert details li::marker { color: var(--link); }
 .cert details a { color: var(--soft); text-decoration-color: var(--line); }
 .cert details a:hover { color: var(--link); }
+.pips i.wip, .legend .dot.wip { border-style: dashed; background: none; box-shadow: none; }
+.cert.wip::before { border-style: dashed; background: var(--panel); box-shadow: none; }
+.cert .when { color: var(--link); font: 500 15px/1.9 var(--mono); }
+.cert .tag { margin-left: 6px; padding: 1px 6px; border: 1px dashed #4c85ff; border-radius: 3px; color: var(--link); font: 500 12px/1.5 var(--mono); text-transform: uppercase; }
 @media (max-width: 760px) {
   .cert-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cert { grid-template-columns: minmax(0, 1fr); }
